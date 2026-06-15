@@ -78,21 +78,30 @@ internally consistent tournament, the **empirical co-occurrence frequency** of
 any joint event already embeds every one of these dependencies. No closed-form
 dependence model is needed.
 
-**Same-quadrant QF target pairs: a structurally-zero, not numerically-noisy,
-result.** For a candidate that targets **two teams in the same QF quadrant**
-(§2.3 of the bracket research note) to *both* reach the QF, the event is
-**structurally impossible** — at most one team per quadrant occupies that
-quadrant's single QF berth. The empirical co-occurrence frequency therefore
-**correctly returns ~0** for such pairs, which is the right answer, not a defect.
-To avoid mistaking a structural zero for Monte-Carlo sampling noise (a near-zero
-p̂ that a larger N would resolve), the engine adds an **explicit structural
-feasibility pre-check**: before reading p̂_C off the reach tensor, test each
-candidate against the bracket's quadrant/half partition and **flag
-structurally-infeasible QF target pairs as "structurally constrained
-(p = 0 exactly)"** rather than reporting them as a small simulated number. This
-separates the two kinds of zero — structural (exact, by bracket geometry) versus
-statistical (a true-positive joint probability so small that N must be checked for
-adequacy, §6/§7).
+**Same-quadrant QF target pairs: structural-zero ONLY for quadrant-invariant
+teams.** A team's QF quadrant is fixed only if its R32 slot is fixed. **Group
+winners and runners-up** have fixed slots (§2.1 of the bracket research note), so
+their quadrant is invariant across replicates. **Third-placed teams do not**: their
+R32 slot — hence quadrant — is a function of *which* 8 groups supply the qualifying
+thirds (the Annex C combinatorial routing, §3 of the bracket note), so it **varies
+across replicates**. Therefore:
+
+- For a candidate targeting **two quadrant-invariant teams** (winners/runners-up)
+  in the **same** quadrant, both reaching the QF is **structurally impossible** (at
+  most one team per quadrant occupies that quadrant's single QF berth); the
+  co-occurrence frequency correctly returns 0, by bracket geometry.
+- For a candidate targeting **any third-placed team**, the pair may be same-quadrant
+  in some Annex-C scenarios and different-quadrant in others, so its joint-QF
+  probability is **genuinely positive-but-small**, NOT a structural zero.
+
+The engine's **structural feasibility pre-check** therefore flags
+"structurally constrained (p = 0 exactly)" **only** for pairs that are same-quadrant
+under **every** admissible Annex-C realization — i.e. both teams quadrant-invariant.
+Such pairs (and only such pairs) are excluded from the argmax. Pairs involving a
+third-placed team are **never** screened to zero or excluded; their small joint
+probability is **resolved by N** (§6/§7). This separates three cases: structural
+zero (exact, invariant-team geometry), scenario-dependent small positive
+(third-placed teams), and ordinary statistical near-zero (N-adequacy, §6/§7).
 
 ---
 
@@ -168,10 +177,13 @@ the selection-bias treatment in
 relies on.
 
 **Structural feasibility gate and near-zero resolution.** Before the argmax, apply
-the structural feasibility pre-check of §4: any combination whose targets are
-structurally infeasible (e.g. two same-quadrant teams both targeted at the QF) is
-reported as **structurally constrained (p = 0 exactly)** and excluded from the
-argmax, rather than entering it as a noisy ~0. For *feasible* combinations whose
+the structural feasibility pre-check of §4: a combination is reported as
+**structurally constrained (p = 0 exactly)** and excluded from the argmax **only**
+when its two QF targets are **quadrant-invariant** teams (group winners/runners-up)
+in the same quadrant. Combinations involving any **third-placed** target are
+**never** excluded — their quadrant varies across Annex-C realizations, so their
+joint probability is genuinely small-positive and is resolved by N (below). For
+*feasible* combinations whose
 true joint probability is genuinely small, confirm **N is large enough to resolve
 near-zero joint probabilities**: a count of k successes in N draws has relative
 standard error ≈ 1/√k, so resolving a true p of order p₀ to useful precision
