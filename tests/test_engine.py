@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +16,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def setup():
     T = tournament.load_tournament(PROJECT / "data")
-    model = match_model.calibrate(T.elo, mu_total=2.75)
+    model = match_model.calibrate(T.elo, mu_total=match_model.MU_TOTAL_PROVISIONAL)
     return T, model
 
 
@@ -68,3 +69,46 @@ def test_stronger_team_advances_more(setup):
     # the single highest-Elo team should out-advance the single lowest-Elo team
     hi, lo = int(np.argmax(T.elo)), int(np.argmin(T.elo))
     assert p_qf[hi] > p_qf[lo]
+
+
+def test_annexc_routing_known_mask(setup):
+    """Annex C winner-order routing for the known set {E..L} via the helper.
+
+    Reconstruct {match_no: group_letter} from build_third_assignment and assert it
+    matches the independently-known row-1 assignment (winner-order, not positional).
+    """
+    T, _ = setup
+    slot_matches = np.array(sorted(T.third_slot_matches))
+    mask_keys, assign_rows = engine.build_third_assignment(T, slot_matches)
+
+    letter_to_row = {g: i for i, g in enumerate(tournament.GROUP_LETTERS)}
+    mask = sum(1 << letter_to_row[g] for g in "EFGHIJKL")
+    row = int(np.searchsorted(mask_keys, mask))
+    assert mask_keys[row] == mask
+    by_match = {
+        int(slot_matches[j]): tournament.GROUP_LETTERS[assign_rows[row, j]]
+        for j in range(len(slot_matches))
+    }
+    assert by_match == {
+        74: "F", 77: "G", 79: "E", 80: "K",
+        81: "I", 82: "H", 85: "J", 87: "L",
+    }
+
+
+def test_missing_mask_raises_runtime_error(setup):
+    """A third_table with a realizable mask omitted makes simulate raise RuntimeError."""
+    T, model = setup
+    # Keep a single realizable 8-group set: almost every simulated qualifying set
+    # is then unmapped, so the Annex C membership check must raise.
+    keep_key, keep_val = next(iter(T.third_table.items()))
+    broken = dataclasses.replace(T, third_table={keep_key: keep_val})
+    rng = np.random.default_rng(5)
+    with pytest.raises(RuntimeError):
+        engine.simulate(rng, model, broken, n_sims=2000)
+
+
+def test_n_sims_below_one_raises(setup):
+    T, model = setup
+    rng = np.random.default_rng(0)
+    with pytest.raises(ValueError):
+        engine.simulate(rng, model, T, n_sims=0)

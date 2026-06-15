@@ -39,6 +39,12 @@ from scipy import optimize, stats
 # of the rating system, not a tunable of this model). Applied only at host venues.
 ELO_HOME_ADVANTAGE = 100.0
 
+# Provisional mean match total used to fix b0 until the P3 historical-corpus ML
+# estimate is supplied; `# justify:` documented as provisional (no silent magic
+# number). Single source of record — referenced by run_simulation + the tests so
+# the provisional total is not duplicated across modules.
+MU_TOTAL_PROVISIONAL = 2.75
+
 # Extra-time exposure fraction relative to 90 minutes.
 # `# justify:` STATED stationary-intensity assumption (methodology M4); 30 of 90
 # regulation minutes. Surfaced for the P7 sensitivity gate, not a free fit.

@@ -32,11 +32,44 @@ _RR = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
 _K_PTS, _K_GD, _K_GS = 1_000_000.0, 1_000.0, 10.0
 
 
-def _rank_key(pts, gd, gs, lots):
+def _rank_key(
+    pts: np.ndarray, gd: np.ndarray, gs: np.ndarray, lots: np.ndarray
+) -> np.ndarray:
+    """Lexicographic group-rank score: pts > gd > gs > drawn-lots tiebreak."""
     return pts * _K_PTS + gd * _K_GD + gs * _K_GS + lots
 
 
-def _play_knockout(rng, model: MatchModel, T: Tournament, home, away, match_no, host_team):
+def build_third_assignment(
+    T: Tournament, slot_matches: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
+    """Precompute the Annex C mask -> per-slot group-row assignment lookup.
+
+    Returns (mask_keys, assign_rows) sorted by mask_keys, where assign_rows[r, j]
+    is the GROUP_LETTERS row index of the third-placed team that fills the j-th
+    sorted third-slot match for the 8-group set encoded by mask_keys[r]. Mapping is
+    by receiving-winner order (via the table's by_match), NOT positional.
+    """
+    letter_to_row = {g: i for i, g in enumerate(GROUP_LETTERS)}
+    mask_keys, assign_rows = [], []
+    for groups8, by_match in T.third_table.items():
+        m = sum(1 << letter_to_row[g] for g in groups8)
+        mask_keys.append(m)
+        assign_rows.append([letter_to_row[by_match[mm]] for mm in slot_matches])
+    mask_keys = np.array(mask_keys)
+    assign_rows = np.array(assign_rows)
+    sort_idx = np.argsort(mask_keys)
+    return mask_keys[sort_idx], assign_rows[sort_idx]
+
+
+def _play_knockout(
+    rng: np.random.Generator,
+    model: MatchModel,
+    T: Tournament,
+    home: np.ndarray,
+    away: np.ndarray,
+    match_no: int,
+    host_team: dict[str, int],
+) -> np.ndarray:
     """Vectorised knockout result; returns winner team-index array (n_sims,)."""
     elo = T.elo
     country = T.venue_country.get(match_no)
@@ -54,8 +87,11 @@ def _play_knockout(rng, model: MatchModel, T: Tournament, home, away, match_no, 
         # penalties for those still level
         if np.any(still):
             p = model.penalty_winner_prob(dr[tie][still])
+            p = np.clip(p, 0.0, 1.0)  # defensive: shootout prob must lie in [0, 1]
+            assert np.all((p >= 0.0) & (p <= 1.0))
             home_wins_pens = rng.random(p.shape) < p
-            # encode shootout outcome as a goal nudge so the where() below resolves it
+            # Past here gh/ga are win-encoding counters, not goals: a +1 nudge on
+            # the shootout winner makes the gh>ga comparison below pick the winner.
             nudge_h = np.where(home_wins_pens, 1, 0)
             nudge_a = np.where(home_wins_pens, 0, 1)
             gh_t = gh_t.astype(int)
@@ -69,8 +105,12 @@ def _play_knockout(rng, model: MatchModel, T: Tournament, home, away, match_no, 
     return np.where(gh > ga, home, away)
 
 
-def simulate(rng, model: MatchModel, T: Tournament, n_sims: int) -> np.ndarray:
-    """Return the boolean reach tensor R[n_sims, n_teams, 2] (0=R16, 1=QF)."""
+def simulate(
+    rng: np.random.Generator, model: MatchModel, T: Tournament, n_sims: int
+) -> np.ndarray:
+    """Simulate group->R32->R16; return reach tensor R[n_sims, n_teams, 2] (0=R16, 1=QF)."""
+    if n_sims < 1:
+        raise ValueError("n_sims must be >= 1")
     n = T.n_teams
     elo = T.elo
     host_bonus = np.zeros(n)
@@ -114,18 +154,12 @@ def simulate(rng, model: MatchModel, T: Tournament, n_sims: int) -> np.ndarray:
 
     # Precompute mask -> assignment over the 8 third-slot matches (sorted).
     slot_matches = np.array(sorted(T.third_slot_matches))          # (8,)
-    letter_to_row = {g: i for i, g in enumerate(GROUP_LETTERS)}
-    mask_keys, assign_rows = [], []
-    for groups8, by_match in T.third_table.items():
-        m = sum(1 << letter_to_row[g] for g in groups8)
-        mask_keys.append(m)
-        assign_rows.append([letter_to_row[by_match[mm]] for mm in slot_matches])
-    mask_keys = np.array(mask_keys)
-    assign_rows = np.array(assign_rows)                            # (495, 8) group-row per slot
-    sort_idx = np.argsort(mask_keys)
-    mask_keys, assign_rows = mask_keys[sort_idx], assign_rows[sort_idx]
+    mask_keys, assign_rows = build_third_assignment(T, slot_matches)  # (495,), (495, 8)
 
     row_per_sim = np.searchsorted(mask_keys, masks)
+    # Clip first so an out-of-range insertion point cannot IndexError before the
+    # membership check; a clipped row whose key != mask still trips the RuntimeError.
+    row_per_sim = np.clip(row_per_sim, 0, len(mask_keys) - 1)
     if not np.all(mask_keys[row_per_sim] == masks):
         raise RuntimeError("a simulated 8-group set is absent from the Annex C table")
     filling_group = assign_rows[row_per_sim]                       # (n_sims, 8) group rows

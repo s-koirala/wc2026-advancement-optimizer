@@ -1,0 +1,123 @@
+{
+  "run_id": "09e457b939b84d97a979b2c3f560845f",
+  "provisional": true,
+  "market": "to reach Round of 16 (i.e. survive group stage AND win the Round-of-32 knockout match)",
+  "book": "FanDuel Sportsbook",
+  "captured_as_of": "2026-06-13",
+  "n_teams_compared": 18,
+  "spearman_rho": 0.5937016795316964,
+  "spearman_p_value": 0.009386572262612457,
+  "mae_vs_vigged_market": 0.09130673969541166,
+  "mean_model_minus_market": -0.01338062723900744,
+  "note": "Market probs include vig (biased high); rank correlation is the robust metric. Not a substitute for historical-corpus calibration.",
+  "rows": [
+    {
+      "team": "France",
+      "model_p_r16": 0.80329,
+      "market_implied_p_r16": 0.8181818181818182,
+      "diff": -0.014891818181818284
+    },
+    {
+      "team": "Spain",
+      "model_p_r16": 0.85697,
+      "market_implied_p_r16": 0.7872340425531915,
+      "diff": 0.0697359574468085
+    },
+    {
+      "team": "England",
+      "model_p_r16": 0.7255,
+      "market_implied_p_r16": 0.7674418604651163,
+      "diff": -0.041941860465116276
+    },
+    {
+      "team": "Portugal",
+      "model_p_r16": 0.66066,
+      "market_implied_p_r16": 0.75,
+      "diff": -0.08933999999999997
+    },
+    {
+      "team": "Germany",
+      "model_p_r16": 0.58255,
+      "market_implied_p_r16": 0.7297297297297297,
+      "diff": -0.1471797297297297
+    },
+    {
+      "team": "Brazil",
+      "model_p_r16": 0.64307,
+      "market_implied_p_r16": 0.7222222222222222,
+      "diff": -0.07915222222222218
+    },
+    {
+      "team": "Argentina",
+      "model_p_r16": 0.75214,
+      "market_implied_p_r16": 0.7222222222222222,
+      "diff": 0.02991777777777782
+    },
+    {
+      "team": "Belgium",
+      "model_p_r16": 0.64025,
+      "market_implied_p_r16": 0.7142857142857143,
+      "diff": -0.07403571428571432
+    },
+    {
+      "team": "United States",
+      "model_p_r16": 0.36381,
+      "market_implied_p_r16": 0.6774193548387096,
+      "diff": -0.3136093548387096
+    },
+    {
+      "team": "Mexico",
+      "model_p_r16": 0.7425,
+      "market_implied_p_r16": 0.6491228070175439,
+      "diff": 0.09337719298245617
+    },
+    {
+      "team": "Switzerland",
+      "model_p_r16": 0.67545,
+      "market_implied_p_r16": 0.6153846153846154,
+      "diff": 0.060065384615384576
+    },
+    {
+      "team": "Netherlands",
+      "model_p_r16": 0.56359,
+      "market_implied_p_r16": 0.5833333333333334,
+      "diff": -0.019743333333333335
+    },
+    {
+      "team": "Norway",
+      "model_p_r16": 0.48396,
+      "market_implied_p_r16": 0.5652173913043478,
+      "diff": -0.08125739130434778
+    },
+    {
+      "team": "Colombia",
+      "model_p_r16": 0.64504,
+      "market_implied_p_r16": 0.5454545454545454,
+      "diff": 0.09958545454545453
+    },
+    {
+      "team": "Turkey",
+      "model_p_r16": 0.59404,
+      "market_implied_p_r16": 0.5,
+      "diff": 0.09404000000000001
+    },
+    {
+      "team": "South Korea",
+      "model_p_r16": 0.40677,
+      "market_implied_p_r16": 0.4878048780487805,
+      "diff": -0.08103487804878046
+    },
+    {
+      "team": "Ecuador",
+      "model_p_r16": 0.59573,
+      "market_implied_p_r16": 0.47619047619047616,
+      "diff": 0.11953952380952382
+    },
+    {
+      "team": "Canada",
+      "model_p_r16": 0.60019,
+      "market_implied_p_r16": 0.46511627906976744,
+      "diff": 0.13507372093023257
+    }
+  ]
+}

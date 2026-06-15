@@ -25,6 +25,8 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -56,9 +58,32 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 def fetch_wikitext() -> str:
+    """Fetch Annex C wikitext via the MediaWiki API.
+
+    Bounded retry (3 attempts, exponential backoff) over transient network
+    failures. The parsed response must carry parse.wikitext or the run aborts.
+    If the network is unreachable AND a cached copy exists, fall back to it.
+    """
     req = urllib.request.Request(API, headers={"User-Agent": "wc2026-research/0.1 (academic)"})
-    with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (trusted host)
-        return json.load(r)["parse"]["wikitext"]
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 (trusted host)
+                payload = json.load(r)
+            wikitext = payload.get("parse", {}).get("wikitext")
+            if not wikitext:
+                raise SystemExit(f"FAIL: response missing parse.wikitext from {API}")
+            return wikitext
+        except (urllib.error.HTTPError, urllib.error.URLError) as exc:
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(2.0**attempt)  # 1s, 2s exponential backoff
+
+    cached = PROJECT / "data" / "raw" / "third_place_template_2026.wikitext"
+    if cached.is_file():
+        print(f"NOTICE: network fetch failed ({last_exc}); using cached {cached}")
+        return cached.read_text(encoding="utf-8")
+    raise SystemExit(f"FAIL: could not fetch {API} after 3 attempts: {last_exc}")
 
 
 def parse_rows(wikitext: str) -> list[dict]:
