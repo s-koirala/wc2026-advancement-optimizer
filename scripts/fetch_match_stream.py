@@ -54,7 +54,7 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"OK: {n_rows} matches -> {out.relative_to(PROJECT)}")
-    print(f"   sha256={sha[:16]}…  commit={COMMIT_SHA[:12]}")
+    print(f"   sha256={sha[:16]}...  commit={COMMIT_SHA[:12]}")
     return 0
 
 

@@ -14,14 +14,18 @@ Pick 4 distinct teams — 2 to *reach the Round of 16*, 2 to *reach the Quarter-
 **R16 = {Mexico, France}, QF = {Spain, Argentina}**, joint **p̂ = 0.134**
 (95% MC CI [0.132, 0.136]). The structure is identical to the provisional model, but:
 
-- the model is now **fitted on ~49,400 international matches** and **out-of-sample
-  validated** (log-loss 0.860, beats the Elo baseline, diagonal reliability) — so the
-  magnitude is calibrated, not just an Elo transform;
-- under the **empirical per-team rating-deviation** the argmax **stays best in 93%** of
-  strength draws — it is **robust**, reversing the earlier σ=40 "fragility" (which was
-  an inflated-σ artifact);
-- absolute joint p is **lower** (0.134 vs the provisional 0.247) because the calibrated
-  model is less extreme (more realistic draw/upset rates).
+- the model is **fitted on ~49,400 international matches** and **out-of-sample
+  validated** (log-loss 0.860, diagonal reliability), and it **significantly beats an
+  honest Elo baseline**: +0.0182 log-loss, year-block bootstrap CI **[+0.014, +0.024]**
+  (lower bound > 0). So the magnitude is calibrated, not just an Elo transform;
+- **caveat on the fit:** the half-life / Dixon-Coles choice is **within CV noise**
+  (not identified) — the skill comes from fitting on real goals, not the specific H/ρ;
+- under the data-driven **rating-volatility proxy** the argmax **stays best in 93%** of
+  strength draws (vs 24% under the arbitrary σ=40) — robust, **but** the proxy
+  under-states full strength uncertainty (it is process volatility, not a Glicko-2
+  posterior RD), so 93% is an **upper bound**;
+- absolute joint p is **lower** (0.134 vs the provisional 0.247) — calibrated, less
+  extreme (more realistic draw/upset rates).
 
 **The one remaining caveat** (irreducible): tournament-boundary effects — squad
 cohesion, fatigue, knockout psychology, late injuries — cannot be detected by any
