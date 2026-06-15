@@ -1,0 +1,95 @@
+{
+  "$generated_at": "2026-06-15T15:28:40+00:00",
+  "$generator": "~/.claude/scripts/build_data_manifest.py@0.1.0",
+  "$git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+  "files": {
+    "data/external/advancement_odds_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "034422aacb6bfb2b8d6b872d880a0fdb7762f6c72107585b0f2f1b3143a53256",
+      "size_bytes": 1885,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/external/groups_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "de35c03a2ab3ef43641621c8e5e34b076c106f0187ac788db0fd217523a1f27b",
+      "size_bytes": 1685,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/external/r32_bracket_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "6a60929e4048fc2c3c2d747cd1fed1a50da7bc8ce0c0985f125028c11915c04d",
+      "size_bytes": 2699,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/external/team_ratings_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "e3b16130ee8f1946dfe3d2f95555e27233e116a0868295c78ae960f4f61ef1fb",
+      "size_bytes": 4918,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/external/third_place_assignment_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:28:40+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "5374ddb165366858fc9321c5995cfe6d3bcadccfe0c30d7ad227cfacef9c268e",
+      "size_bytes": 4300,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/external/venues_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "b835402c061e4e5b0c10b8bc0ac1b8b8677577c7e4cd4cea846101070242d19b",
+      "size_bytes": 4973,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/processed/third_place_table_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "e80820bf038c55f9e13f4b87cf98c7d453a89537c7cc728d5966a0fbc0c11f67",
+      "size_bytes": 179552,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/raw/third_place_template_2026.wikitext": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T15:24:53+00:00",
+      "retriever_git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "81ec55a3830f030faeb2a163f4cba5bab672d1222130fbe9ce6b3488ac340f89",
+      "size_bytes": 86782,
+      "snapshot_date": null,
+      "source_uri": null
+    }
+  }
+}

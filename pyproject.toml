@@ -57,6 +57,27 @@ src = ["src"]
 select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "PL"]
 ignore = ["PLR0913"]
 
+[tool.ruff.lint.pep8-naming]
+# Justify: `T` is the conventional short handle for the immutable Tournament value
+# object passed through the engine; allow it as an identifier name.
+extend-ignore-names = ["T"]
+
+[tool.ruff.lint.per-file-ignores]
+# Justify: tests legitimately use literal comparison thresholds (tolerances,
+# expected probabilities); PLR2004 magic-value is not meaningful there.
+"tests/*" = ["PLR2004"]
+# Justify: data-build scripts carry structural tournament constants (8 third
+# slots, 495 = C(12,8), 12 groups) as literals — facts, not tunables; and the
+# build/run scripts are linear top-to-bottom procedures (PLR0915).
+"scripts/*" = ["PLR2004", "PLR0915"]
+# Justify: simulate() is the linear group->R32->R16 pipeline; splitting it would
+# obscure the round-by-round flow more than the statement count costs (PLR0915).
+"src/wc2026/engine.py" = ["PLR0915"]
+# Justify: repro.py is vendored VERBATIM from the canonical emit-repro-log skill
+# asset (byte-identical to the source-of-truth blob; ships its own --selftest).
+# Linting/reformatting it would break that byte-identity, so its style is exempt.
+"src/wc2026/repro.py" = ["E501", "F401", "PLC0415", "PLR2004", "SIM115", "UP017"]
+
 [tool.pytest.ini_options]
 pythonpath = [".", "src"]
 testpaths = ["tests"]
