@@ -32,6 +32,28 @@ cohesion, fatigue, knockout psychology, late injuries — cannot be detected by 
 match-stream diagnostic and are bounded only by sensitivity. H002 is for-record at the
 match-model level; the live-tournament magnitudes retain this stated bias.
 
+## Wagering verdict (EV vs FanDuel) — NO ACTIONABLE BET
+
+With prices available the objective shifts to **expected value vs the de-vigged
+market**, not raw probability. De-vigging the FanDuel reach-R16/QF board (survivor-count
+normalization) and pricing the model's marginals against it:
+
+- a handful of singles show positive EV (reach-R16: 4/18; reach-QF: 7/25), **but they
+  cluster on host/host-adjacent teams** (Canada +0.17, Mexico, Colombia, Ecuador) —
+  exactly where the model's crude fixed +100-Elo host bonus is least trustworthy. So the
+  apparent edge most plausibly reflects **model bias, not market mispricing**; a sharp
+  book prices hosts well.
+- they are **not actionable**: no parameter-honest CI + multiplicity control, marginals
+  not yet live-conditioned on the 12 played matches, de-vig is approximate.
+- **parlays are information-only** — there is no quoted joint price, and the
+  realized-outcome validation gate is **infeasible** without a historical odds archive
+  (none exists). Per [plan_wagering](../methodology/plan_wagering_2026-06-15.md), no
+  correlation/parlay wager is actionable until that archive is sourced.
+
+**Verdict: no actionable bet on present evidence** — the honest, expected outcome
+against a sharp book with thin single-tournament data. Details:
+[wagering_ev_2026-06-15.json](../../reports/wagering_ev_2026-06-15.json).
+
 ---
 
 ## (Provisional H001) Recommendation — retained for the record
