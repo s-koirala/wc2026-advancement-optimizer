@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "project": "wc2026-advancement-optimizer",
+    "date": "2026-06-15",
+    "purpose": "Empirically-grounded priors / search ranges / sanity bounds for the bivariate-Poisson / Dixon-Coles match-outcome model refit on recent international matches. Values are PRIORS and GRID CENTERS, not hard-coded constants; the model refits attack/defence/home/rho/decay by weighted ML on the international population. Every entry carries a source or a stated derivation. See companion docs/research_notes/research_data-sources-and-params_2026-06-15.md.",
+    "evidence_tier_key": "1=peer-reviewed; 2=official/canonical reference; 3=standards; 4=vetted technical forum/community",
+    "no_magic_number_policy": "Each value below is to be used as a prior/grid center and confirmed or overridden by ML fit + walk-forward CV on the dataset; ranges give admissible bounds."
+  },
+
+  "match_results_dataset": {
+    "name": "martj42/international_results results.csv",
+    "coverage": "1872-11-30 to present, men's full internationals (excludes Olympics, B/U23/select teams)",
+    "row_count_approx": 49400,
+    "schema": ["date", "home_team", "away_team", "home_score", "away_score", "tournament", "city", "country", "neutral"],
+    "license": "CC0-1.0",
+    "fetch_url_mutable": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv",
+    "fetch_url_pinned_template": "https://raw.githubusercontent.com/martj42/international_results/<COMMIT_SHA>/results.csv",
+    "pin_instruction": "Resolve master to a COMMIT_SHA once, fetch the immutable blob, record COMMIT_SHA + file SHA-256 in data/_manifest.json.",
+    "source": "https://github.com/martj42/international_results (Tier 2; header+rows fetched 2026-06-15)"
+  },
+
+  "rating_formula_elo": {
+    "update": "Rn = Ro + K*G*(W - We)",
+    "expected_result": "We = 1 / (10^(-dr/400) + 1)",
+    "dr_definition": "dr = own_elo - opponent_elo + home_term",
+    "k_factor_by_match_type": {
+      "world_cup_finals": 60,
+      "continental_or_intercontinental_finals": 50,
+      "wc_or_continental_qualifiers_and_major_tournaments": 40,
+      "other_tournaments": 30,
+      "friendly": 20,
+      "source": "World Football Elo methodology via https://en.wikipedia.org/wiki/World_Football_Elo_Ratings (Tier 2)"
+    },
+    "goal_difference_index_G": {
+      "margin_0_or_1": "G = 1",
+      "margin_2": "G = 3/2",
+      "margin_N_ge_3": "G = (11 + N)/8",
+      "source": "World Football Elo methodology via https://en.wikipedia.org/wiki/World_Football_Elo_Ratings (Tier 2)"
+    },
+    "recommendation": "Recompute Elo in-pipeline from results.csv (point-in-time, no look-ahead); do not scrape eloratings.net (JS-rendered).",
+    "snapshot_isolation": "data/external/team_ratings_2026.json (2026-06-11 snapshot) is a FORECAST-TIME-ONLY artifact: live WC2026 forecast only, NEVER in any historical walk-forward fit or score. Historical Elo recomputed in-pipeline from results.csv; the snapshot is reconciled vs the recompute as a consistency check only (log the discrepancy).",
+    "point_in_time_rule": "Predict match t with rating R(t-) built ONLY from matches dated strictly before t; update the rating with match t's result ONLY after the forecast for t is scored. Purge/embargo at the rating->theta handoff so no match contributes to both R(t-) and the theta-fit/scoring window for t. Unit test: R(t-) must be invariant to match t's own score."
+  },
+
+  "home_advantage_elo": {
+    "value": 100,
+    "unit": "elo_points_added_to_home_side",
+    "neutral_value": 0,
+    "equal_team_home_expected_result": 0.640,
+    "wc2026_application": "Apply only when host (USA/MEX/CAN) plays at home; gate on per-match country in data/external/venues_2026.json. All other WC2026 matches effectively neutral.",
+    "source": "World Football Elo methodology via https://en.wikipedia.org/wiki/World_Football_Elo_Ratings (Tier 2)"
+  },
+
+  "home_advantage_goals": {
+    "value": 0.29,
+    "range": [0.25, 0.30],
+    "scale": "additive home term in log(lambda) for the Poisson mean; exp(0.29)~=1.34x home goals",
+    "estimation": "Use as prior/grid center; ESTIMATE on international population by ML. Operative empirical anchor = home/away mean-goal split computed from results.csv restricted to neutral==FALSE.",
+    "tier4_anchor_flag": "The ~0.29 goals-scale value is Tier-4-anchored (club EPL blog ML fit); it is NOT a fitted international value and must be computed on the dataset. Pollard 2008 supports only the QUALITATIVE EXISTENCE of home advantage, not this numeric prior.",
+    "source": "Club (2017/18 EPL) Dixon-Coles ML home param = 0.294 (dashee87, Tier 4), ~=0.27 widely reproduced; Pollard, R. 2008, 'Home advantage in football: a current review of an unsolved puzzle,' Open Sports Sciences J 1:12-14, doi:10.2174/1875399X00801010012, https://benthamopen.com/ABSTRACT/TOSSJ-1-12 (Tier 1; qualitative-existence support only).",
+    "gap": "No verbatim peer-reviewed international-football home-goals point estimate located; ~0.29 is a Tier-4 blog-fit prior. Compute home/away mean-goal split on results.csv (neutral==FALSE) as the empirical anchor."
+  },
+
+  "mean_goals_intl": {
+    "value": 2.6,
+    "range": [2.2, 2.7],
+    "scale": "total goals per match (both teams) benchmark; per-side ~1.3",
+    "estimation": "Operative value = mean computed directly from results.csv over the chosen fitting window (the Poisson intercept IS this quantity). Range below is a World-Cup-finals benchmark for sanity-checking only.",
+    "source": "Modern WC finals 2002-2022 avg ~2.48-2.67 (2014=2.67, 2018=2.64, 2022=2.63), Statista https://www.statista.com/statistics/269031/goals-scored-per-game-at-the-fifa-world-cup-since-1930/ (Tier 4); cross-check footballhistory.org (Tier 4).",
+    "gap": "Aggregator (Tier 4) benchmark for WC finals only; full-international (friendlies+qualifiers) mean differs -> compute on dataset."
+  },
+
+  "dixon_coles_rho": {
+    "value": -0.13,
+    "range": [-0.20, 0.0],
+    "sign": "negative",
+    "interpretation": "Low-score dependence correction affecting only scorelines 0-0,1-0,0-1,1-1; negative => more one-sided low scores than independent Poisson.",
+    "estimation": "Estimate by ML on international population; use -0.13 as starting value, [-0.20, 0] admissible/grid range.",
+    "source": "Dixon & Coles 1997 report negative rho, JRSS-C 46(2):265-280, doi:10.1111/1467-9876.00065 (Tier 1); reproduced ML fit rho=-0.1285 (2017/18 EPL, dashee87, Tier 4) matching opisthokonta -0.13; goalmodel::rho.ml (Tier 4)."
+  },
+
+  "time_decay_halflife_days": {
+    "grid": [370, 500, 730, 1096, 1460, 1825],
+    "default": null,
+    "selection": "walk-forward proper-score CV",
+    "note": "500/1096 candidate anchors, attribution unconfirmed",
+    "weight_form_equivalent": ["(1/2)^(x/H)", "exp(-ln2 * x / H)"],
+    "x_units": "days since match",
+    "estimation": "Do NOT import a constant. H is SELECTED by walk-forward proper-score (RPS/log-loss) CV over the grid [~370, ~1825] d; report selected H with CV curve. 500 d and ~1096 d bracket the grid as candidate anchors only.",
+    "candidate_anchor_1096_d": "~3 yr (~1095.75 d) reported in SECONDARY summaries of Ley, Van de Wiele & Van Eetvelde 2019, Statistical Modelling 19(1):55-73, doi:10.1177/1471082X18817650 (Tier 1); attribution UNCONFIRMED against the published table -- NOT a Ley-confirmed constant.",
+    "candidate_anchor_500_d": "~500 d reported in secondary summaries for the Ley-group women's-WC-2019 forecast (recency-prioritized); attribution UNCONFIRMED.",
+    "source_lower_anchor": "Dixon & Coles 1997 club decay xi=0.0065 per half-week (~3.5 d) => daily rate 0.001857/d => half-life ~373 d (~1.0 yr), doi:10.1111/1467-9876.00065 (Tier 1) -- club-level lower bracket.",
+    "gap": "BOTH 500 d and ~1096 d from secondary search summaries; Ley DOI verified but neither half-life byte-confirmed against the published table. Candidate grid anchors only; operative H is CV-selected (default=null)."
+  },
+
+  "rating_volatility_elo": {
+    "primary": {
+      "method": "glicko2_rating_deviation",
+      "description": "Per-team, fitted, time-varying Glicko-2 Rating Deviation (RD) is the operative rating-uncertainty input. The scalar sigma is DROPPED on the primary path.",
+      "source": "Glickman 1999/2001, JRSS-C 48(3):377-394, doi:10.1111/1467-9876.00159 (Tier 1); Glicko-2 spec http://www.glicko.net/glicko/glicko2.pdf (Tier 2)."
+    },
+    "scalar_fallback": {
+      "value": null,
+      "range": [25, 60],
+      "status": "FALLBACK ONLY (demoted from primary)",
+      "calibration": "empirically-calibrated, not K-factor-derived",
+      "estimation": "Use ONLY if Glicko-2 RD unavailable. Sigma must be calibrated empirically from the RD distribution or out-of-sample rating-prediction-error dispersion -- NOT from the K-factor heuristic. The [25,60] band is a sanity bound, not the value; never fix sigma=40, never derive sigma from K.",
+      "k_factor_bound_note": "K-factor sketch is for BOUNDING only: dR=K*G*(W-We), SD(W-We)<=0.5, G~1 => per-match step <~ K*0.5 (=20 for K=40, =10 for K=20); 1-2-window accumulation ~[25,60] Elo. Legacy sigma=40 is K-derived and therefore a fallback, not a fitted/cited value."
+    },
+    "scale": "elo_points; short-run estimation uncertainty / perturbation sigma of an international team's Elo (NOT the Elo performance SD of 200)",
+    "note_performance_sd": "Classic Elo fixes PERFORMANCE sigma=200 (diff sigma'=200*sqrt(2)=282.84) per https://en.wikipedia.org/wiki/Elo_rating_system (Tier 2) -- this is within-game performance scale, NOT rating estimation error; do not conflate.",
+    "gap": "No independent published sigma for international-team Elo estimation error. Primary = Glicko-2 RD; scalar fallback value=null pending empirical calibration (RD distribution or OOS rating-prediction-error dispersion)."
+  },
+
+  "methodology_protocol": {
+    "_note": "Leakage / CV / diagnostic protocol folded in from the audit. See docs/research_notes/research_matchstream-calibration_2026-06-15.md sections 4.3-4.4, 5b, 6.1.",
+    "nested_walk_forward_cv": {
+      "inner_window": "expanding; selects half-life H, dependence structure (indep vs bivariate Poisson / Dixon-Coles rho/tau), host-inclusion, and any market-shrinkage weight by proper score (Brier/log/RPS).",
+      "outer_window": "disjoint, strictly LATER; reports final calibration/skill with hyperparameters FROZEN from inner selection; never touched during selection.",
+      "reporting": "Report BOTH the inner CV curve (selection surface) and the untouched outer-fold scores. Headline = outer-fold; inner curve diagnostic only. Fixes tuning-on-test."
+    },
+    "structural_stability_test": {
+      "use": "GLM/ML-appropriate test for the weighted-Poisson/bivariate-Poisson MLE: generalised empirical-fluctuation-process / ML-scores CUSUM (Zeileis-Hornik; strucchange gefp/efp on ML scores), or supLM / Nyblom-Hansen parameter-constancy on the ML score.",
+      "do_not_use": "OLS Brown-Durbin-Evans recursive-residual CUSUM (derived for OLS; null does not hold for the Poisson MLE).",
+      "family_wise_control": "Either a JOINT test on the full theta vector (lambda, home, rho/tau, draw-inflation) via the natively-multivariate fluctuation process, OR Bonferroni across per-coefficient tests; report which and the family size.",
+      "action_if_rejected": "regime-localised refit (fit theta only on the post-break regime, or carry a regime indicator); pooling across the break is invalid.",
+      "sources": "Zeileis & Hornik 2007, Statistica Neerlandica 61(4):488-508, doi:10.1111/j.1467-9574.2007.00371.x (Tier 1); strucchange Zeileis et al. 2002, JSS 7(2), doi:10.18637/jss.v007.i02; Nyblom 1989 doi:10.1080/01621459.1989.10478759; Hansen 1992 doi:10.1016/0161-8938(92)90019-9 (Nyblom/Hansen DOIs not re-fetched this session)."
+    },
+    "rating_sufficiency": {
+      "status": "bounded-by-sensitivity (downgraded from 'testable')",
+      "optional_diagnostic": "Regress out-of-sample scoreline residuals on a squad-continuity / lineup-change proxy (starting-XI changes vs recent baseline, or minutes-weighted roster turnover). A significant coefficient signals rating insufficiency -> route the effect to the sensitivity layer, not fitted theta."
+    },
+    "market_anchor_isolation": {
+      "rule": "Report realised-outcome proper-score evaluation SEPARATELY for (a) the unshrunk structural model and (b) the market-anchored model, so incremental skill over the market is visible and not double-counted.",
+      "fold_disjointness": "The anchor/shrinkage-weight SELECTION fold must be disjoint from the skill REPORTING fold (consistent with nested CV)."
+    },
+    "irreducible_residual": {
+      "note": "Tournament-boundary DGP shifts (knockout psychology, squad cohesion, fixture-congestion fatigue, late injuries) are kept OUT of fitted theta and routed to sensitivity. NO match-stream diagnostic can detect them: the structural-stability tests operate on in-sample match-stream coefficients, so 'no break detected' is not evidence of their absence."
+    },
+    "groll_reference_separation": {
+      "method_source": "Groll, Ley, Schauberger & Van Eetvelde 2019, 'A hybrid random forest to predict soccer matches in international tournaments,' JQAS 15(4):271-287, doi:10.1515/jqas-2018-0060 (Tier 1).",
+      "companion_paper": "Groll et al., 'Prediction of the FIFA World Cup 2018 ...', arXiv:1806.03208 -- a SEPARATE companion paper, NOT the preprint of the JQAS article."
+    }
+  }
+}
