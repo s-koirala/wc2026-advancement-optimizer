@@ -1,9 +1,43 @@
-# Model Card — WC2026 Advancement Engine (P0–P4 build)
+# Model Card — WC2026 Advancement Engine
 
-**Date:** 2026-06-15 · **Status: PROVISIONAL.** This card documents what the P0–P4
-implementation *actually* computes versus what design_H001 pre-registered, so that
-no result is over-read. Surfaced by the P0–P4 audit (quant-auditor model-fidelity
-finding; reproducibility provisional-output finding).
+**Date:** 2026-06-15. Two model generations are documented: the original
+**provisional** H001 model (below) and the **recalibrated H002** model that supersedes
+it. The provisional sections are retained for the audit record.
+
+## RECALIBRATION (H002 — match-stream-fitted, supersedes the provisional model)
+
+The external-validity flaw (calibrating on past World Cups is not valid — non-stationary
+rosters) was resolved by the **estimand shift** to the match stream
+([plan_recalibration](plan_recalibration_2026-06-15.md)). The match-outcome mapping
+(β0, β1, ρ) is now **fitted by time-decayed weighted Dixon-Coles MLE on ~49,400
+international matches** (martj42, CC0, pinned by commit SHA), with team strength from a
+**point-in-time, leak-free Elo recompute** (`R(t⁻)`; Spearman ρ=0.96 vs the independent
+2026 snapshot). Selected by **nested walk-forward CV**: H*=1096 d, Dixon-Coles ρ=−0.061.
+
+- **Out-of-sample validated** (2021–2026 outer fold, realized match outcomes):
+  log-loss **0.860**, Brier 0.505, RPS 0.168; **beats the provisional Elo-mapping
+  baseline** (0.882) by **+0.0215** log-loss; **reliability diagram is diagonal**
+  (pred≈emp across all deciles) — i.e. genuinely calibrated, the thing that was
+  impossible at the tournament level.
+- **Effect on results:** the argmax is **unchanged** (R16{Mexico,France}+QF{Spain,Argentina})
+  but the joint magnitude drops to **p≈0.134** (vs 0.247) — the calibrated model is
+  less extreme (more draws/upsets), i.e. more realistic.
+- **Fragility resolved:** under the **empirical per-team RD** (Glicko-2-style, data-driven
+  ~10–20 Elo) the argmax stays best in **93%** of strength draws — versus 24% under the
+  earlier *arbitrary* σ=40. The previous "fragility" was an artifact of an inflated σ.
+- **Still bounded:** the **tournament-boundary residual** (cohesion, fatigue, knockout
+  psychology, late injuries) is undetectable by any match-stream diagnostic and is
+  routed to sensitivity; ET/penalty assumptions remain a sensitivity axis. So H002 is
+  for-record at the **match-model** level; the live-tournament magnitudes retain this
+  one irreducible, stated caveat.
+
+---
+
+# (Provisional) Model Card — H001 P0–P4 build
+
+**Status: PROVISIONAL — superseded by H002 above.** This documents what the original
+P0–P4 implementation computed versus what design_H001 pre-registered. Retained for the
+audit record.
 
 ## Intended use
 

@@ -1,7 +1,7 @@
 {
-  "$generated_at": "2026-06-15T15:28:40+00:00",
+  "$generated_at": "2026-06-15T17:05:54+00:00",
   "$generator": "~/.claude/scripts/build_data_manifest.py@0.1.0",
-  "$git_head": "a2d9030bb07af112d9afd66ea8e9f74b5a9e9f19",
+  "$git_head": "8d343f5630daad0beff9e34414cf12781e7ac70a",
   "files": {
     "data/external/advancement_odds_2026.json": {
       "license": null,
@@ -69,6 +69,17 @@
       "snapshot_date": null,
       "source_uri": null
     },
+    "data/processed/team_elo_recomputed_2026.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T17:05:54+00:00",
+      "retriever_git_head": "8d343f5630daad0beff9e34414cf12781e7ac70a",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "ecc8d29a656bf3a862a337a94c988f20a6e89692d360c6645ddf5d90073adbc8",
+      "size_bytes": 1282,
+      "snapshot_date": null,
+      "source_uri": null
+    },
     "data/processed/third_place_table_2026.json": {
       "license": null,
       "notes": null,
@@ -77,6 +88,28 @@
       "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
       "sha256": "e80820bf038c55f9e13f4b87cf98c7d453a89537c7cc728d5966a0fbc0c11f67",
       "size_bytes": 179552,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/raw/international_results.csv": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T17:05:54+00:00",
+      "retriever_git_head": "8d343f5630daad0beff9e34414cf12781e7ac70a",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "1333111f1507f3d7e94a7ad2801818ed3766539aed7f0733d832cdf53e1d0bbf",
+      "size_bytes": 3724375,
+      "snapshot_date": null,
+      "source_uri": null
+    },
+    "data/raw/international_results.provenance.json": {
+      "license": null,
+      "notes": null,
+      "retrieval_timestamp": "2026-06-15T17:05:54+00:00",
+      "retriever_git_head": "8d343f5630daad0beff9e34414cf12781e7ac70a",
+      "retriever_script": "C:\\Users\\skoir\\.claude\\scripts\\build_data_manifest.py",
+      "sha256": "99220a417c9d61821954c3218e6519eb3c5ae435a4d961cedd84ad0f7c9dda65",
+      "size_bytes": 502,
       "snapshot_date": null,
       "source_uri": null
     },

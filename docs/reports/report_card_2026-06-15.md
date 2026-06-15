@@ -1,12 +1,36 @@
 # Report Card — WC2026 Advancement-Combination Optimizer
 
-**Date:** 2026-06-15 · **Status: PROVISIONAL** (reduced model — see
-[model_card](../methodology/model_card_2026-06-15.md)). Run `09e457b9`, N = 100,000.
+**Date:** 2026-06-15. Updated for the **recalibrated H002** model (match-stream-fitted,
+OOS-validated). The earlier provisional H001 numbers are kept below for the record.
+See [model_card](../methodology/model_card_2026-06-15.md).
 
 ## Question
 
 Pick 4 distinct teams — 2 to *reach the Round of 16*, 2 to *reach the Quarter-final*
 — maximizing the **joint** probability that all four bets hit.
+
+## Recommendation — RECALIBRATED (H002)
+
+**R16 = {Mexico, France}, QF = {Spain, Argentina}**, joint **p̂ = 0.134**
+(95% MC CI [0.132, 0.136]). The structure is identical to the provisional model, but:
+
+- the model is now **fitted on ~49,400 international matches** and **out-of-sample
+  validated** (log-loss 0.860, beats the Elo baseline, diagonal reliability) — so the
+  magnitude is calibrated, not just an Elo transform;
+- under the **empirical per-team rating-deviation** the argmax **stays best in 93%** of
+  strength draws — it is **robust**, reversing the earlier σ=40 "fragility" (which was
+  an inflated-σ artifact);
+- absolute joint p is **lower** (0.134 vs the provisional 0.247) because the calibrated
+  model is less extreme (more realistic draw/upset rates).
+
+**The one remaining caveat** (irreducible): tournament-boundary effects — squad
+cohesion, fatigue, knockout psychology, late injuries — cannot be detected by any
+match-stream diagnostic and are bounded only by sensitivity. H002 is for-record at the
+match-model level; the live-tournament magnitudes retain this stated bias.
+
+---
+
+## (Provisional H001) Recommendation — retained for the record
 
 ## Recommendation (read the caveat)
 
