@@ -28,6 +28,7 @@ class Combination:
     p: float               # joint probability estimate
 
     def teams(self) -> tuple[int, int, int, int]:
+        """The four team indices of this combination: (r16_a, r16_b, qf_a, qf_b)."""
         return (*self.r16, *self.qf)
 
 
@@ -39,6 +40,12 @@ def joint_indicator(reach: np.ndarray, r16: tuple[int, int], qf: tuple[int, int]
 
 
 def joint_prob(reach: np.ndarray, r16: tuple[int, int], qf: tuple[int, int]) -> float:
+    """Empirical joint probability that the r16 pair reaches R16 and the qf pair QF.
+
+    The mean over replicates of the per-replicate boolean joint indicator; captures
+    the full dependence structure (group competition, same-quadrant mutual exclusion)
+    exactly, with no independence assumption.
+    """
     return float(joint_indicator(reach, r16, qf).mean())
 
 

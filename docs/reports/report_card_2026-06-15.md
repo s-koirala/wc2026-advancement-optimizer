@@ -13,11 +13,22 @@ Pick 4 distinct teams — 2 to *reach the Round of 16*, 2 to *reach the Quarter-
 **Point optimum:** R16 = {**Mexico**, **France**}, QF = {**Spain**, **Argentina**},
 joint **p̂ = 0.247**, 95% MC CI [0.244, 0.249].
 
-Under Monte-Carlo noise this is the clear argmax (P(argmax)=1.00; the runner-ups are
-MC-separable). **But it is fragile to strength uncertainty:** in a 30-draw ensemble
-that re-simulates under perturbed Elo ratings (σ = 40), this exact quadruple remains
-the best in only **20%** of draws (base p = 0.220 ± 0.054). Per the pre-registered
-decision rule (design_H001 §10), a fragile argmax is reported as a **set, not a point**.
+Under Monte-Carlo noise this is the clear argmax (P(argmax)=1.00; the 95% CI does not
+overlap any runner-up, so the indistinguishability set is a singleton). **But it is
+fragile to strength uncertainty.** An Elo-perturbation sweep (50 draws per σ, each
+re-simulating *and re-optimizing over the full combination space*) shows the exact
+four-team set stays optimal in:
+
+| Elo σ | stays-best (Wilson 95% CI) |
+|---|---|
+| 20 | **48%** [35, 61] |
+| 40 (headline) | **24%** [14, 37] |
+| 60 | **12%** [6, 24] |
+
+Even at the optimistic σ=20 the argmax holds only ~half the time; at a realistic σ=40,
+~¼. Per the pre-registered decision rule (design_H001 §10), a fragile argmax is
+reported as a **set, not a point** — this is a *sensitivity sweep*, not a strength
+posterior (no posterior over ratings is available).
 
 **Robust signal (what survives the uncertainty):** the *composition*, not the exact
 four names —

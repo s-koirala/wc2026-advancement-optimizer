@@ -21,12 +21,9 @@ from pathlib import Path
 import numpy as np
 from scipy import stats
 
+from wc2026.io_util import american_to_prob
+
 PROJECT = Path(__file__).resolve().parents[1]
-
-
-def american_to_prob(odds: float) -> float:
-    """American odds -> implied probability (margin NOT removed)."""
-    return (-odds) / (-odds + 100.0) if odds < 0 else 100.0 / (odds + 100.0)
 
 
 def latest_marginals() -> dict:

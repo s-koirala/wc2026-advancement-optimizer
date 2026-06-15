@@ -4,6 +4,9 @@
   "model_card": "docs/methodology/model_card_2026-06-15.md",
   "n_sims": 100000,
   "tensor_path": "artifacts\\runs\\reach_tensor_09e457b939b84d97a979b2c3f560845f.npy",
+  "tensor_sha256": "1525763ac9393d24244c25b5df36d290145475e4d6ddcfe393188b8bde6ecb70",
+  "model_hash": "f5f243a2722e8397128832a24ad27fe5b10a2eaf665679870212babf7d3f2e3c",
+  "config_resolved_sha256": "6eed8d7d4d3c469f12ee5f4c79b2f5f654fa4945e7af7d5d07d9eb333f2bd335",
   "best_combination": {
     "rank": 1,
     "r16": [
@@ -42,6 +45,14 @@
       "p_is_argmax": 1.0
     }
   ],
+  "indistinguishability_notes": {
+    "n_members_ci_overlap": 1,
+    "leader_ci95_width": 0.005344000182163425,
+    "family_size": 50,
+    "sidak_adjusted_two_sided_z": 3.283479816130269,
+    "bonferroni_adjusted_two_sided_z": 3.2905267314919255,
+    "note": "CI-overlap membership uses unadjusted z=1.96; the adjusted z values are a reported conservative bound (informational, not the gate)."
+  },
   "top_k": [
     {
       "rank": 1,
@@ -944,18 +955,375 @@
       "p_is_argmax": 0.0
     }
   ],
-  "parameter_ensemble": {
-    "n_draws": 30,
-    "n_each": 20000,
-    "sigma_elo": 40.0,
-    "base_combo_p_mean": 0.22038,
-    "base_combo_p_sd": 0.05364765543183909,
-    "base_combo_p_range": [
-      0.12915,
-      0.3287
+  "elo_perturbation_sensitivity": {
+    "description": "Elo-perturbation sensitivity sweep, NOT a strength posterior.",
+    "sigma_grid": [
+      20.0,
+      40.0,
+      60.0
     ],
-    "fraction_base_stays_best_over_topk": 0.2
+    "headline_sigma": 40.0,
+    "headline": {
+      "sigma_elo": 40.0,
+      "n_draws": 50,
+      "n_each": 12000,
+      "fraction_argmax_set_stays_best": 0.24,
+      "stays_best_wilson_ci95": [
+        0.14297252401872207,
+        0.3741294937519236
+      ],
+      "base_combo_p_mean": 0.24043333333333336,
+      "base_combo_p_sd": 0.05533523591106605,
+      "base_combo_p_se": 0.007825584110254434,
+      "base_combo_p_range": [
+        0.15266666666666667,
+        0.38175
+      ]
+    },
+    "by_sigma": {
+      "sigma_20": {
+        "sigma_elo": 20.0,
+        "n_draws": 50,
+        "n_each": 12000,
+        "fraction_argmax_set_stays_best": 0.48,
+        "stays_best_wilson_ci95": [
+          0.3479691239550571,
+          0.6148848774119157
+        ],
+        "base_combo_p_mean": 0.23788499999999999,
+        "base_combo_p_sd": 0.029337844776177933,
+        "base_combo_p_se": 0.004148997797326749,
+        "base_combo_p_range": [
+          0.18425,
+          0.30266666666666664
+        ]
+      },
+      "sigma_40": {
+        "sigma_elo": 40.0,
+        "n_draws": 50,
+        "n_each": 12000,
+        "fraction_argmax_set_stays_best": 0.24,
+        "stays_best_wilson_ci95": [
+          0.14297252401872207,
+          0.3741294937519236
+        ],
+        "base_combo_p_mean": 0.24043333333333336,
+        "base_combo_p_sd": 0.05533523591106605,
+        "base_combo_p_se": 0.007825584110254434,
+        "base_combo_p_range": [
+          0.15266666666666667,
+          0.38175
+        ]
+      },
+      "sigma_60": {
+        "sigma_elo": 60.0,
+        "n_draws": 50,
+        "n_each": 12000,
+        "fraction_argmax_set_stays_best": 0.12,
+        "stays_best_wilson_ci95": [
+          0.05617523710624646,
+          0.23805078886623582
+        ],
+        "base_combo_p_mean": 0.21989666666666666,
+        "base_combo_p_sd": 0.07703379950818126,
+        "base_combo_p_se": 0.01089422440255998,
+        "base_combo_p_range": [
+          0.08875,
+          0.41233333333333333
+        ]
+      }
+    }
   },
+  "marginals": [
+    {
+      "team": "Spain",
+      "elo": 2157.0,
+      "p_reach_r16": 0.85697,
+      "p_reach_qf": 0.67453
+    },
+    {
+      "team": "France",
+      "elo": 2063.0,
+      "p_reach_r16": 0.80329,
+      "p_reach_qf": 0.58282
+    },
+    {
+      "team": "Argentina",
+      "elo": 2115.0,
+      "p_reach_r16": 0.75214,
+      "p_reach_qf": 0.63969
+    },
+    {
+      "team": "Mexico",
+      "elo": 1881.0,
+      "p_reach_r16": 0.7425,
+      "p_reach_qf": 0.38559
+    },
+    {
+      "team": "England",
+      "elo": 2024.0,
+      "p_reach_r16": 0.7255,
+      "p_reach_qf": 0.42905
+    },
+    {
+      "team": "Switzerland",
+      "elo": 1891.0,
+      "p_reach_r16": 0.67545,
+      "p_reach_qf": 0.30558
+    },
+    {
+      "team": "Portugal",
+      "elo": 1989.0,
+      "p_reach_r16": 0.66066,
+      "p_reach_qf": 0.36255
+    },
+    {
+      "team": "Colombia",
+      "elo": 1982.0,
+      "p_reach_r16": 0.64504,
+      "p_reach_qf": 0.34586
+    },
+    {
+      "team": "Brazil",
+      "elo": 1991.0,
+      "p_reach_r16": 0.64307,
+      "p_reach_qf": 0.3951
+    },
+    {
+      "team": "Belgium",
+      "elo": 1894.0,
+      "p_reach_r16": 0.64025,
+      "p_reach_qf": 0.31706
+    },
+    {
+      "team": "Canada",
+      "elo": 1788.0,
+      "p_reach_r16": 0.60019,
+      "p_reach_qf": 0.2284
+    },
+    {
+      "team": "Ecuador",
+      "elo": 1938.0,
+      "p_reach_r16": 0.59573,
+      "p_reach_qf": 0.27838
+    },
+    {
+      "team": "Turkey",
+      "elo": 1911.0,
+      "p_reach_r16": 0.59404,
+      "p_reach_qf": 0.29541
+    },
+    {
+      "team": "Germany",
+      "elo": 1932.0,
+      "p_reach_r16": 0.58255,
+      "p_reach_qf": 0.26741
+    },
+    {
+      "team": "Netherlands",
+      "elo": 1948.0,
+      "p_reach_r16": 0.56359,
+      "p_reach_qf": 0.35623
+    },
+    {
+      "team": "Croatia",
+      "elo": 1912.0,
+      "p_reach_r16": 0.49017,
+      "p_reach_qf": 0.18672
+    },
+    {
+      "team": "Norway",
+      "elo": 1914.0,
+      "p_reach_r16": 0.48396,
+      "p_reach_qf": 0.24853
+    },
+    {
+      "team": "Japan",
+      "elo": 1906.0,
+      "p_reach_r16": 0.46877,
+      "p_reach_qf": 0.25809
+    },
+    {
+      "team": "South Korea",
+      "elo": 1786.0,
+      "p_reach_r16": 0.40677,
+      "p_reach_qf": 0.13673
+    },
+    {
+      "team": "Paraguay",
+      "elo": 1834.0,
+      "p_reach_r16": 0.38348,
+      "p_reach_qf": 0.13477
+    },
+    {
+      "team": "United States",
+      "elo": 1726.0,
+      "p_reach_r16": 0.36381,
+      "p_reach_qf": 0.12314
+    },
+    {
+      "team": "Senegal",
+      "elo": 1860.0,
+      "p_reach_r16": 0.35614,
+      "p_reach_qf": 0.15565
+    },
+    {
+      "team": "Iran",
+      "elo": 1772.0,
+      "p_reach_r16": 0.34941,
+      "p_reach_qf": 0.09295
+    },
+    {
+      "team": "Morocco",
+      "elo": 1827.0,
+      "p_reach_r16": 0.32912,
+      "p_reach_qf": 0.13844
+    },
+    {
+      "team": "Uruguay",
+      "elo": 1892.0,
+      "p_reach_r16": 0.29009,
+      "p_reach_qf": 0.15598
+    },
+    {
+      "team": "Czechia",
+      "elo": 1712.0,
+      "p_reach_r16": 0.24787,
+      "p_reach_qf": 0.06466
+    },
+    {
+      "team": "Scotland",
+      "elo": 1782.0,
+      "p_reach_r16": 0.24036,
+      "p_reach_qf": 0.08249
+    },
+    {
+      "team": "Australia",
+      "elo": 1777.0,
+      "p_reach_r16": 0.23466,
+      "p_reach_qf": 0.06274
+    },
+    {
+      "team": "Egypt",
+      "elo": 1696.0,
+      "p_reach_r16": 0.19204,
+      "p_reach_qf": 0.03338
+    },
+    {
+      "team": "Austria",
+      "elo": 1830.0,
+      "p_reach_r16": 0.18154,
+      "p_reach_qf": 0.07226
+    },
+    {
+      "team": "Ivory Coast",
+      "elo": 1695.0,
+      "p_reach_r16": 0.14429,
+      "p_reach_qf": 0.02947
+    },
+    {
+      "team": "Panama",
+      "elo": 1730.0,
+      "p_reach_r16": 0.13495,
+      "p_reach_qf": 0.03287
+    },
+    {
+      "team": "Algeria",
+      "elo": 1772.0,
+      "p_reach_r16": 0.12325,
+      "p_reach_qf": 0.04022
+    },
+    {
+      "team": "Bosnia and Herzegovina",
+      "elo": 1595.0,
+      "p_reach_r16": 0.09737,
+      "p_reach_qf": 0.01584
+    },
+    {
+      "team": "Sweden",
+      "elo": 1712.0,
+      "p_reach_r16": 0.09655,
+      "p_reach_qf": 0.02382
+    },
+    {
+      "team": "Uzbekistan",
+      "elo": 1714.0,
+      "p_reach_r16": 0.08563,
+      "p_reach_qf": 0.01651
+    },
+    {
+      "team": "Jordan",
+      "elo": 1680.0,
+      "p_reach_r16": 0.04312,
+      "p_reach_qf": 0.00968
+    },
+    {
+      "team": "DR Congo",
+      "elo": 1652.0,
+      "p_reach_r16": 0.03192,
+      "p_reach_qf": 0.00445
+    },
+    {
+      "team": "New Zealand",
+      "elo": 1562.0,
+      "p_reach_r16": 0.03123,
+      "p_reach_qf": 0.00238
+    },
+    {
+      "team": "Tunisia",
+      "elo": 1628.0,
+      "p_reach_r16": 0.02783,
+      "p_reach_qf": 0.00497
+    },
+    {
+      "team": "Cape Verde",
+      "elo": 1578.0,
+      "p_reach_r16": 0.01957,
+      "p_reach_qf": 0.0026
+    },
+    {
+      "team": "Saudi Arabia",
+      "elo": 1576.0,
+      "p_reach_r16": 0.01817,
+      "p_reach_qf": 0.00236
+    },
+    {
+      "team": "South Africa",
+      "elo": 1511.0,
+      "p_reach_r16": 0.01598,
+      "p_reach_qf": 0.00133
+    },
+    {
+      "team": "Iraq",
+      "elo": 1607.0,
+      "p_reach_r16": 0.01216,
+      "p_reach_qf": 0.00193
+    },
+    {
+      "team": "Haiti",
+      "elo": 1548.0,
+      "p_reach_r16": 0.00954,
+      "p_reach_qf": 0.00095
+    },
+    {
+      "team": "Qatar",
+      "elo": 1421.0,
+      "p_reach_r16": 0.00457,
+      "p_reach_qf": 0.00018
+    },
+    {
+      "team": "Ghana",
+      "elo": 1510.0,
+      "p_reach_r16": 0.00327,
+      "p_reach_qf": 0.0002
+    },
+    {
+      "team": "Curacao",
+      "elo": 1434.0,
+      "p_reach_r16": 0.00144,
+      "p_reach_qf": 5e-05
+    }
+  ],
   "validation": {
     "marginal_bound_holds": true,
     "most_mutually_exclusive_qf_pair": {
@@ -967,7 +1335,8 @@
       "product_of_marginals": 0.09977884620000001,
       "joint_over_product": 0.3359429506010864
     },
+    "mutual_exclusivity_metric": "descriptive joint/product ratio, not a test",
     "market_cross_check": "reports/p3_market_check_*.json (Spearman rho ~ 0.59)",
-    "assumption_stability": "strength/mu_total stability via parameter ensemble; ET/penalty sensitivity deferred (needs model hooks)."
+    "assumption_stability": "strength/mu_total stability via Elo-perturbation sweep; ET/penalty sensitivity deferred (needs model hooks)."
   }
 }

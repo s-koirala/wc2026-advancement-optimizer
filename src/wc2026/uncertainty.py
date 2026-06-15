@@ -42,10 +42,21 @@ def indicator_matrix(reach: np.ndarray, combos: list[Combination]) -> np.ndarray
 
 @dataclass(frozen=True)
 class Distinguishability:
-    p_hat: np.ndarray          # (K,) point estimates
-    se: np.ndarray             # (K,) MC standard errors
-    p_argmax: np.ndarray       # (K,) P(combo is the family argmax) under MC resampling
-    indistinguishable: list[int]  # indices not separable from the leader
+    """Multiplicity-adjusted argmax distinguishability result over the top-K family.
+
+    Fields:
+      p_hat:            (K,) point estimates of the combinations' joint probabilities.
+      se:               (K,) Monte-Carlo standard errors of p_hat.
+      p_argmax:         (K,) probability each combination is the family argmax under
+                        correlated MC resampling (reported for information).
+      indistinguishable: indices whose 95% Wald CI overlaps the leader's 95% Wald CI;
+                        the leader (index 0) is always a member.
+    """
+
+    p_hat: np.ndarray
+    se: np.ndarray
+    p_argmax: np.ndarray
+    indistinguishable: list[int]
 
 
 def maxstat_distinguishability(
@@ -53,15 +64,20 @@ def maxstat_distinguishability(
     combos: list[Combination],
     rng: np.random.Generator,
     n_draws: int = 20_000,
-    member_threshold: float = 0.05,
+    z: float = 1.96,
 ) -> Distinguishability:
     """Multiplicity-adjusted argmax distinguishability over the top-K family.
 
     Samples the joint (correlated) distribution of the K probability estimates from
     N(p_hat, Cov/ n) -- Cov the empirical covariance of the indicator matrix -- and
-    reports, for each combination, the probability it is the family argmax. The
-    indistinguishability set is every combination that is the argmax in at least
-    `member_threshold` of draws (i.e. not separable from the leader under MC noise).
+    reports, for each combination, the probability it is the family argmax
+    (`p_argmax`, retained for information).
+
+    Membership in the indistinguishability set uses a CI-overlap rule grounded in the
+    Monte-Carlo standard error: a combination is a member iff its 95% Wald CI overlaps
+    the leader's 95% Wald CI, i.e. leader_lo <= combo_hi (combos are sorted descending
+    in p_hat, so combo_hi >= leader_hi >= leader_lo is impossible to violate only when
+    the combo sits below the leader). The leader (index 0) is always a member.
     """
     ind = indicator_matrix(reach, combos)
     n = ind.shape[0]
@@ -72,5 +88,12 @@ def maxstat_distinguishability(
     counts = np.bincount(arg, minlength=len(combos))
     p_argmax = counts / n_draws
     se = np.array([mc_se(float(p), n) for p in p_hat])
-    members = [i for i, pa in enumerate(p_argmax) if pa >= member_threshold]
+
+    # CI-overlap membership: combo in set iff its 95% Wald CI overlaps the leader's.
+    leader = int(np.argmax(p_hat))
+    leader_lo = float(p_hat[leader] - z * se[leader])
+    hi = p_hat + z * se
+    members = [i for i in range(len(combos)) if leader_lo <= float(hi[i])]
+    if leader not in members:
+        members.append(leader)
     return Distinguishability(p_hat=p_hat, se=se, p_argmax=p_argmax, indistinguishable=members)
