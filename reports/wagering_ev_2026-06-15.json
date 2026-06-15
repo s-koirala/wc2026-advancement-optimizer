@@ -2,11 +2,21 @@
   "snapshot": "2026-06-15",
   "provisional": true,
   "analysis_only": true,
+  "run_id": "24bc2e9871e0457c895c25bb05ec71ef",
   "model_run_id": "389a6517b97b4bc5b7ccd7eda692aaab",
+  "model_hash": "c73d24c05521b044b73364759dbea47b322710588d6f4d8f95ffd863b82b9452",
+  "dataset_checksums": {
+    "artifacts/models/fitted_match_model.json": "c73d24c05521b044b73364759dbea47b322710588d6f4d8f95ffd863b82b9452",
+    "data/external/fanduel_advancement_odds_2026-06-15.json": "08de5af87c72857753fe3f90664677d864566069edcd480ba2cddaaad8400782"
+  },
   "board_snapshot": "2026-06-15T18:00:00Z",
   "book": "FanDuel Sportsbook (primary for reach_r16, reach_qf, reach_sf, reach_final, win_group, and the 18-team win block); DraftKings and BetMGM used ONLY for the supplementary full-48 win boards, clearly labelled below.",
   "n_played_matches": 12,
-  "devig_method": "survivor-count normalization (K=16/8) with model-filled longshot tail",
+  "devig_method": "model-market HYBRID: survivor-count normalization (K=16/8) with model-filled longshot tail, each covered q clamped to its vig-inclusive implied",
+  "host_cluster_positive_ev": [
+    "Canada",
+    "Mexico"
+  ],
   "summary": {
     "reach_r16": {
       "n_covered": 18,
@@ -28,7 +38,7 @@
       "american": 115,
       "decimal": 2.15,
       "model_p": 0.546,
-      "devig_market_q": 0.404,
+      "devig_market_q_hybrid": 0.404,
       "credibility_edge": 0.1419,
       "ev_at_raw_price": 0.1738,
       "positive_ev": true
@@ -39,7 +49,7 @@
       "american": -120,
       "decimal": 1.833,
       "model_p": 0.5942,
-      "devig_market_q": 0.4738,
+      "devig_market_q_hybrid": 0.4738,
       "credibility_edge": 0.1204,
       "ev_at_raw_price": 0.0894,
       "positive_ev": true
@@ -50,7 +60,7 @@
       "american": -185,
       "decimal": 1.541,
       "model_p": 0.69,
-      "devig_market_q": 0.5639,
+      "devig_market_q_hybrid": 0.5639,
       "credibility_edge": 0.1261,
       "ev_at_raw_price": 0.063,
       "positive_ev": true
@@ -61,7 +71,7 @@
       "american": 110,
       "decimal": 2.1,
       "model_p": 0.4892,
-      "devig_market_q": 0.4137,
+      "devig_market_q_hybrid": 0.4137,
       "credibility_edge": 0.0755,
       "ev_at_raw_price": 0.0273,
       "positive_ev": true
@@ -72,7 +82,7 @@
       "american": -370,
       "decimal": 1.27,
       "model_p": 0.7659,
-      "devig_market_q": 0.6839,
+      "devig_market_q_hybrid": 0.6839,
       "credibility_edge": 0.082,
       "ev_at_raw_price": -0.0271,
       "positive_ev": false
@@ -83,7 +93,7 @@
       "american": -260,
       "decimal": 1.385,
       "model_p": 0.69,
-      "devig_market_q": 0.6274,
+      "devig_market_q_hybrid": 0.6274,
       "credibility_edge": 0.0626,
       "ev_at_raw_price": -0.0447,
       "positive_ev": false
@@ -94,7 +104,7 @@
       "american": 105,
       "decimal": 2.05,
       "model_p": 0.4536,
-      "devig_market_q": 0.4238,
+      "devig_market_q_hybrid": 0.4238,
       "credibility_edge": 0.0298,
       "ev_at_raw_price": -0.0702,
       "positive_ev": false
@@ -105,7 +115,7 @@
       "american": -450,
       "decimal": 1.222,
       "model_p": 0.7035,
-      "devig_market_q": 0.7107,
+      "devig_market_q_hybrid": 0.7107,
       "credibility_edge": -0.0072,
       "ev_at_raw_price": -0.1402,
       "positive_ev": false
@@ -116,7 +126,7 @@
       "american": -160,
       "decimal": 1.625,
       "model_p": 0.5255,
-      "devig_market_q": 0.5346,
+      "devig_market_q_hybrid": 0.5346,
       "credibility_edge": -0.009,
       "ev_at_raw_price": -0.146,
       "positive_ev": false
@@ -127,7 +137,7 @@
       "american": -330,
       "decimal": 1.303,
       "model_p": 0.6486,
-      "devig_market_q": 0.6667,
+      "devig_market_q_hybrid": 0.6667,
       "credibility_edge": -0.018,
       "ev_at_raw_price": -0.1548,
       "positive_ev": false
@@ -138,7 +148,7 @@
       "american": -140,
       "decimal": 1.714,
       "model_p": 0.4777,
-      "devig_market_q": 0.5067,
+      "devig_market_q_hybrid": 0.5067,
       "credibility_edge": -0.0291,
       "ev_at_raw_price": -0.1811,
       "positive_ev": false
@@ -149,7 +159,7 @@
       "american": -260,
       "decimal": 1.385,
       "model_p": 0.5837,
-      "devig_market_q": 0.6274,
+      "devig_market_q_hybrid": 0.6274,
       "credibility_edge": -0.0437,
       "ev_at_raw_price": -0.1919,
       "positive_ev": false
@@ -160,7 +170,7 @@
       "american": -130,
       "decimal": 1.769,
       "model_p": 0.4247,
-      "devig_market_q": 0.491,
+      "devig_market_q_hybrid": 0.491,
       "credibility_edge": -0.0663,
       "ev_at_raw_price": -0.2486,
       "positive_ev": false
@@ -171,7 +181,7 @@
       "american": -270,
       "decimal": 1.37,
       "model_p": 0.5461,
-      "devig_market_q": 0.6339,
+      "devig_market_q_hybrid": 0.6339,
       "credibility_edge": -0.0878,
       "ev_at_raw_price": -0.2516,
       "positive_ev": false
@@ -182,7 +192,7 @@
       "american": -300,
       "decimal": 1.333,
       "model_p": 0.5594,
-      "devig_market_q": 0.6515,
+      "devig_market_q_hybrid": 0.6515,
       "credibility_edge": -0.0921,
       "ev_at_raw_price": -0.2541,
       "positive_ev": false
@@ -193,7 +203,7 @@
       "american": -210,
       "decimal": 1.476,
       "model_p": 0.4908,
-      "devig_market_q": 0.5885,
+      "devig_market_q_hybrid": 0.5885,
       "credibility_edge": -0.0977,
       "ev_at_raw_price": -0.2755,
       "positive_ev": false
@@ -204,7 +214,7 @@
       "american": -250,
       "decimal": 1.4,
       "model_p": 0.5134,
-      "devig_market_q": 0.6205,
+      "devig_market_q_hybrid": 0.6205,
       "credibility_edge": -0.1071,
       "ev_at_raw_price": -0.2813,
       "positive_ev": false
@@ -215,7 +225,7 @@
       "american": 100,
       "decimal": 2.0,
       "model_p": 0.354,
-      "devig_market_q": 0.4343,
+      "devig_market_q_hybrid": 0.4343,
       "credibility_edge": -0.0803,
       "ev_at_raw_price": -0.2919,
       "positive_ev": false
@@ -226,7 +236,7 @@
       "american": 500,
       "decimal": 6.0,
       "model_p": 0.2385,
-      "devig_market_q": 0.1406,
+      "devig_market_q_hybrid": 0.1406,
       "credibility_edge": 0.0979,
       "ev_at_raw_price": 0.4311,
       "positive_ev": true
@@ -237,7 +247,7 @@
       "american": 240,
       "decimal": 3.4,
       "model_p": 0.395,
-      "devig_market_q": 0.2481,
+      "devig_market_q_hybrid": 0.2481,
       "credibility_edge": 0.1469,
       "ev_at_raw_price": 0.3429,
       "positive_ev": true
@@ -248,7 +258,7 @@
       "american": 450,
       "decimal": 5.5,
       "model_p": 0.2344,
-      "devig_market_q": 0.1534,
+      "devig_market_q_hybrid": 0.1534,
       "credibility_edge": 0.081,
       "ev_at_raw_price": 0.2889,
       "positive_ev": true
@@ -259,7 +269,7 @@
       "american": 280,
       "decimal": 3.8,
       "model_p": 0.3348,
-      "devig_market_q": 0.222,
+      "devig_market_q_hybrid": 0.222,
       "credibility_edge": 0.1129,
       "ev_at_raw_price": 0.2724,
       "positive_ev": true
@@ -270,7 +280,7 @@
       "american": 380,
       "decimal": 4.8,
       "model_p": 0.2606,
-      "devig_market_q": 0.1757,
+      "devig_market_q_hybrid": 0.1757,
       "credibility_edge": 0.0848,
       "ev_at_raw_price": 0.2506,
       "positive_ev": true
@@ -281,7 +291,7 @@
       "american": 340,
       "decimal": 4.4,
       "model_p": 0.2565,
-      "devig_market_q": 0.1917,
+      "devig_market_q_hybrid": 0.1917,
       "credibility_edge": 0.0648,
       "ev_at_raw_price": 0.1286,
       "positive_ev": true
@@ -292,7 +302,7 @@
       "american": -115,
       "decimal": 1.87,
       "model_p": 0.5382,
-      "devig_market_q": 0.4511,
+      "devig_market_q_hybrid": 0.4511,
       "credibility_edge": 0.087,
       "ev_at_raw_price": 0.0061,
       "positive_ev": true
@@ -303,7 +313,7 @@
       "american": 430,
       "decimal": 5.3,
       "model_p": 0.1842,
-      "devig_market_q": 0.1591,
+      "devig_market_q_hybrid": 0.1591,
       "credibility_edge": 0.025,
       "ev_at_raw_price": -0.0239,
       "positive_ev": false
@@ -314,7 +324,7 @@
       "american": 600,
       "decimal": 7.0,
       "model_p": 0.1377,
-      "devig_market_q": 0.1205,
+      "devig_market_q_hybrid": 0.1205,
       "credibility_edge": 0.0172,
       "ev_at_raw_price": -0.0362,
       "positive_ev": false
@@ -325,7 +335,7 @@
       "american": -155,
       "decimal": 1.645,
       "model_p": 0.5775,
-      "devig_market_q": 0.5127,
+      "devig_market_q_hybrid": 0.5127,
       "credibility_edge": 0.0648,
       "ev_at_raw_price": -0.0499,
       "positive_ev": false
@@ -336,7 +346,7 @@
       "american": 290,
       "decimal": 3.9,
       "model_p": 0.2333,
-      "devig_market_q": 0.2163,
+      "devig_market_q_hybrid": 0.2163,
       "credibility_edge": 0.017,
       "ev_at_raw_price": -0.0902,
       "positive_ev": false
@@ -347,7 +357,7 @@
       "american": 330,
       "decimal": 4.3,
       "model_p": 0.1956,
-      "devig_market_q": 0.1962,
+      "devig_market_q_hybrid": 0.1962,
       "credibility_edge": -0.0005,
       "ev_at_raw_price": -0.1588,
       "positive_ev": false
@@ -358,7 +368,7 @@
       "american": -165,
       "decimal": 1.606,
       "model_p": 0.4774,
-      "devig_market_q": 0.5252,
+      "devig_market_q_hybrid": 0.5252,
       "credibility_edge": -0.0477,
       "ev_at_raw_price": -0.2332,
       "positive_ev": false
@@ -369,7 +379,7 @@
       "american": 650,
       "decimal": 7.5,
       "model_p": 0.1012,
-      "devig_market_q": 0.1125,
+      "devig_market_q_hybrid": 0.1125,
       "credibility_edge": -0.0113,
       "ev_at_raw_price": -0.2409,
       "positive_ev": false
@@ -380,7 +390,7 @@
       "american": 400,
       "decimal": 5.0,
       "model_p": 0.1457,
-      "devig_market_q": 0.1687,
+      "devig_market_q_hybrid": 0.1687,
       "credibility_edge": -0.023,
       "ev_at_raw_price": -0.2716,
       "positive_ev": false
@@ -391,7 +401,7 @@
       "american": 100,
       "decimal": 2.0,
       "model_p": 0.3639,
-      "devig_market_q": 0.4217,
+      "devig_market_q_hybrid": 0.4217,
       "credibility_edge": -0.0578,
       "ev_at_raw_price": -0.2722,
       "positive_ev": false
@@ -402,7 +412,7 @@
       "american": 155,
       "decimal": 2.55,
       "model_p": 0.2792,
-      "devig_market_q": 0.3308,
+      "devig_market_q_hybrid": 0.3308,
       "credibility_edge": -0.0516,
       "ev_at_raw_price": -0.288,
       "positive_ev": false
@@ -413,7 +423,7 @@
       "american": 195,
       "decimal": 2.95,
       "model_p": 0.241,
-      "devig_market_q": 0.2859,
+      "devig_market_q_hybrid": 0.2859,
       "credibility_edge": -0.0449,
       "ev_at_raw_price": -0.289,
       "positive_ev": false
@@ -424,7 +434,7 @@
       "american": 150,
       "decimal": 2.5,
       "model_p": 0.2838,
-      "devig_market_q": 0.3374,
+      "devig_market_q_hybrid": 0.3374,
       "credibility_edge": -0.0536,
       "ev_at_raw_price": -0.2905,
       "positive_ev": false
@@ -435,7 +445,7 @@
       "american": 230,
       "decimal": 3.3,
       "model_p": 0.2111,
-      "devig_market_q": 0.2556,
+      "devig_market_q_hybrid": 0.2556,
       "credibility_edge": -0.0445,
       "ev_at_raw_price": -0.3033,
       "positive_ev": false
@@ -446,7 +456,7 @@
       "american": -130,
       "decimal": 1.769,
       "model_p": 0.369,
-      "devig_market_q": 0.4767,
+      "devig_market_q_hybrid": 0.4767,
       "credibility_edge": -0.1077,
       "ev_at_raw_price": -0.3471,
       "positive_ev": false
@@ -457,7 +467,7 @@
       "american": 800,
       "decimal": 9.0,
       "model_p": 0.0675,
-      "devig_market_q": 0.0937,
+      "devig_market_q_hybrid": 0.0937,
       "credibility_edge": -0.0262,
       "ev_at_raw_price": -0.3927,
       "positive_ev": false
@@ -468,7 +478,7 @@
       "american": 550,
       "decimal": 6.5,
       "model_p": 0.086,
-      "devig_market_q": 0.1298,
+      "devig_market_q_hybrid": 0.1298,
       "credibility_edge": -0.0437,
       "ev_at_raw_price": -0.4407,
       "positive_ev": false
@@ -479,7 +489,7 @@
       "american": 130,
       "decimal": 2.3,
       "model_p": 0.2398,
-      "devig_market_q": 0.3667,
+      "devig_market_q_hybrid": 0.3667,
       "credibility_edge": -0.1269,
       "ev_at_raw_price": -0.4484,
       "positive_ev": false
@@ -490,17 +500,18 @@
       "american": -120,
       "decimal": 1.833,
       "model_p": 0.3002,
-      "devig_market_q": 0.4601,
+      "devig_market_q_hybrid": 0.4601,
       "credibility_edge": -0.1599,
       "ev_at_raw_price": -0.4497,
       "positive_ev": false
     }
   ],
-  "verdict": "NO ACTIONABLE BET on present evidence. The positive-EV singles cluster on host/host-adjacent teams (Canada, Mexico, Colombia, Ecuador) -- exactly where the model's crude fixed +100-Elo host bonus is least trustworthy -- so the apparent edge most plausibly reflects MODEL BIAS, not market mispricing (a sharp book prices hosts well). They are NOT actionable: no parameter-honest CI + multiplicity control, marginals not yet live-conditioned on the 12 played matches, de-vig is a survivor-count approximation. Parlays are information-only (no quoted joint price; SPA validation gate infeasible -- plan_wagering).",
+  "verdict": "NO ACTIONABLE BET on present evidence. The positive-EV singles concentrate on host teams (Canada, Mexico) -- exactly where the model's crude fixed +100-Elo host bonus is least trustworthy -- so the apparent edge most plausibly reflects MODEL BIAS, not market mispricing (a sharp book prices hosts well). They are NOT actionable: no parameter-honest CI + multiplicity control, marginals not yet live-conditioned on the 12 played matches, de-vig is a model-market HYBRID (survivor-count approximation, model-filled tail). Parlays are information-only (no quoted joint price; SPA validation gate infeasible -- plan_wagering).",
   "caveats": [
-    "positive-EV singles concentrate on host/host-adjacent teams where the model's fixed +100-Elo host bonus is least trustworthy -> most likely model bias, not edge",
+    "de-vig is a MODEL-MARKET HYBRID: uncovered longshot tail is model-filled and covered q is clamped to vig-inclusive implied, so the model-vs-market gap is partly model-vs-itself (circularity)",
+    "positive-EV singles concentrate on host teams where the model's fixed +100-Elo host bonus is least trustworthy -> most likely model bias, not edge",
     "model marginals NOT yet live-conditioned on played results (plan W2)",
-    "de-vig is an approximation; no per-team NO price for a direct two-way de-vig",
+    "no per-team NO price for a direct two-way de-vig (Shin/power de-vig deferred)",
     "positive EV != actionable (no CI/multiplicity/real-price-parlay gate here)",
     "vs a sharp book, expect little/no genuine edge; a negative result is valid"
   ]

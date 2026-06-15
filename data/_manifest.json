@@ -1,7 +1,7 @@
 {
-  "$generated_at": "2026-06-15T20:49:07+00:00",
+  "$generated_at": "2026-06-15T21:31:53+00:00",
   "$generator": "~/.claude/scripts/build_data_manifest.py@0.1.0",
-  "$git_head": "22d33c9d3906a8c16c77ccd78ef22c28c531a679",
+  "$git_head": "3705d70aa960f30521c9df2850fad6f69242fd18",
   "files": {
     "data/external/advancement_odds_2026.json": {
       "license": null,

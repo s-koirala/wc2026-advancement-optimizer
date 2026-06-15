@@ -20,15 +20,13 @@ import numpy as np
 import pandas as pd
 
 from wc2026 import engine, match_model, optimize, ratings, repro, tournament, uncertainty
+from wc2026.names import WC_TO_FIFA_ALIAS
 
 PROJECT = Path(__file__).resolve().parents[1]
 SEED_ROOT = 20260615
 N_SIMS = 100_000
 TOP_K = 50
 N_DRAWS, N_EACH = 30, 15_000
-ALIAS = {"South Korea": "Korea Republic", "United States": "USA", "Iran": "IR Iran",
-         "Ivory Coast": "Côte d'Ivoire", "Cape Verde": "Cabo Verde",
-         "Czechia": "Czech Republic", "Curacao": "Curaçao"}
 
 
 def _per_team_rd(series: pd.DataFrame) -> dict[str, float]:
@@ -43,9 +41,10 @@ def _per_team_rd(series: pd.DataFrame) -> dict[str, float]:
 
 
 def main() -> int:
-    fitted = json.loads((PROJECT / "artifacts" / "models" / "fitted_match_model.json").read_text())
-    recomp = json.loads(
-        (PROJECT / "data" / "processed" / "team_elo_recomputed_2026.json").read_text())["elo"]
+    fitted = json.loads(
+        (PROJECT / "artifacts" / "models" / "fitted_match_model.json").read_text(encoding="utf-8"))
+    recomp = json.loads((PROJECT / "data" / "processed" / "team_elo_recomputed_2026.json")
+                        .read_text(encoding="utf-8"))["elo"]
     series, _ = ratings.compute_elo_series(
         ratings.load_matches(PROJECT / "data" / "raw" / "international_results.csv"))
     rd_by_team = _per_team_rd(series)
@@ -54,7 +53,7 @@ def main() -> int:
     # override Elo with the scale-consistent recomputed cutoff ratings
     elo = np.array([recomp[t] for t in base.teams], dtype=float)
     rd_default = float(np.nanmedian([v for v in rd_by_team.values()]))
-    rd = np.array([rd_by_team.get(ALIAS.get(t, t), rd_default) for t in base.teams])
+    rd = np.array([rd_by_team.get(WC_TO_FIFA_ALIAS.get(t, t), rd_default) for t in base.teams])
     T = dataclasses.replace(base, elo=elo)
     model = match_model.MatchModel(b0=fitted["b0"], b1=fitted["b1"], rho=fitted["rho"])
     nm = T.teams

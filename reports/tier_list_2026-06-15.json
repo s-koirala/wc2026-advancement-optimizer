@@ -2,9 +2,42 @@
   "snapshot": "2026-06-15",
   "provisional": true,
   "model": "match-stream-fitted (H002)",
-  "ci_method": "per-team RD ensemble (40 draws x 20000 sims), 95% percentile",
-  "tiering": "CI-distinguishability (new tier when CI stops overlapping) \u2014 no magic cut",
-  "n_qf_tiers": 3,
+  "run_id": "e112a72abcfb4a7e829e6e15e5bfa728",
+  "model_hash": "c73d24c05521b044b73364759dbea47b322710588d6f4d8f95ffd863b82b9452",
+  "dataset_checksums": {
+    "artifacts/models/fitted_match_model.json": "c73d24c05521b044b73364759dbea47b322710588d6f4d8f95ffd863b82b9452",
+    "data/external/fanduel_advancement_odds_2026-06-15.json": "08de5af87c72857753fe3f90664677d864566069edcd480ba2cddaaad8400782",
+    "data/raw/international_results.csv": "1333111f1507f3d7e94a7ad2801818ed3766539aed7f0733d832cdf53e1d0bbf"
+  },
+  "ci_method": "per-team RD-proxy ensemble (40 draws x 20000 sims), 95% percentile -- TIGHTNESS LOWER BOUND, not a true posterior (see ci_caveat)",
+  "ci_caveat": "CIs are a TIGHTNESS LOWER BOUND, not a true posterior. The per-team RD proxy injects sigma ~15 Elo vs the ~152 Elo cross-team SD across the 48 finalists (~10x under-perturbation), so the intervals are far too narrow and the tiers are NOT robust. Under a true posterior RD both markets most likely collapse to a single continuum (one tier); see tier_sensitivity. Full Glicko-2 RD is deferred.",
+  "hybrid_devig_caveat": "market q is a MODEL-MARKET HYBRID de-vig: the uncovered longshot tail is model-filled and each covered q is clamped to its vig-inclusive implied, so the model-vs-market gap is partly model-vs-itself (circularity).",
+  "tiering": "transitive CI-overlap clustering (connected components ordered by mean) -- no magic cut",
+  "tier_sensitivity": {
+    "lambda_grid": [
+      1.0,
+      1.5,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "note": "n_tiers as each 95% CI half-width is widened by lambda before clustering; collapse toward 1 demonstrates the tiers are an artifact of too-tight CIs.",
+    "r16_n_tiers": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "qf_n_tiers": [
+      2,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "n_qf_tiers": 2,
   "n_r16_tiers": 1,
   "teams": [
     {
@@ -14,11 +47,11 @@
       "r16_mean": 0.7642,
       "r16_lo": 0.7362,
       "r16_hi": 0.7883,
-      "r16_market_q": 0.6831,
+      "r16_market_q_hybrid": 0.6831,
       "qf_mean": 0.5732,
       "qf_lo": 0.5378,
       "qf_hi": 0.6032,
-      "qf_market_q": 0.5132,
+      "qf_market_q_hybrid": 0.5132,
       "r16_tier": 1,
       "qf_tier": 1
     },
@@ -29,11 +62,11 @@
       "r16_mean": 0.6847,
       "r16_lo": 0.6358,
       "r16_hi": 0.7273,
-      "r16_market_q": 0.6266,
+      "r16_market_q_hybrid": 0.6266,
       "qf_mean": 0.534,
       "qf_lo": 0.4749,
       "qf_hi": 0.5805,
-      "qf_market_q": 0.4516,
+      "qf_market_q_hybrid": 0.4516,
       "r16_tier": 1,
       "qf_tier": 1
     },
@@ -44,11 +77,11 @@
       "r16_mean": 0.7049,
       "r16_lo": 0.6662,
       "r16_hi": 0.7535,
-      "r16_market_q": 0.7099,
+      "r16_market_q_hybrid": 0.7099,
       "qf_mean": 0.4768,
       "qf_lo": 0.4328,
       "qf_hi": 0.5426,
-      "qf_market_q": 0.5257,
+      "qf_market_q_hybrid": 0.5257,
       "r16_tier": 1,
       "qf_tier": 1
     },
@@ -59,13 +92,13 @@
       "r16_mean": 0.6899,
       "r16_lo": 0.667,
       "r16_hi": 0.7123,
-      "r16_market_q": 0.5632,
+      "r16_market_q_hybrid": 0.5632,
       "qf_mean": 0.3948,
       "qf_lo": 0.3623,
       "qf_hi": 0.4176,
-      "qf_market_q": 0.2483,
+      "qf_market_q_hybrid": 0.2483,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "England",
@@ -74,13 +107,13 @@
       "r16_mean": 0.6474,
       "r16_lo": 0.616,
       "r16_hi": 0.688,
-      "r16_market_q": 0.6659,
+      "r16_market_q_hybrid": 0.6659,
       "qf_mean": 0.3684,
       "qf_lo": 0.3317,
       "qf_hi": 0.4125,
-      "qf_market_q": 0.4772,
+      "qf_market_q_hybrid": 0.4772,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Brazil",
@@ -89,13 +122,13 @@
       "r16_mean": 0.5875,
       "r16_lo": 0.5309,
       "r16_hi": 0.6258,
-      "r16_market_q": 0.6266,
+      "r16_market_q_hybrid": 0.6266,
       "qf_mean": 0.3667,
       "qf_lo": 0.3135,
       "qf_hi": 0.4108,
-      "qf_market_q": 0.4221,
+      "qf_market_q_hybrid": 0.4221,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Colombia",
@@ -104,13 +137,13 @@
       "r16_mean": 0.5941,
       "r16_lo": 0.548,
       "r16_hi": 0.6446,
-      "r16_market_q": 0.4733,
+      "r16_market_q_hybrid": 0.4733,
       "qf_mean": 0.3376,
       "qf_lo": 0.2912,
       "qf_hi": 0.3893,
-      "qf_market_q": 0.2222,
+      "qf_market_q_hybrid": 0.2222,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Portugal",
@@ -119,13 +152,13 @@
       "r16_mean": 0.5597,
       "r16_lo": 0.5055,
       "r16_hi": 0.6191,
-      "r16_market_q": 0.6507,
+      "r16_market_q_hybrid": 0.6507,
       "qf_mean": 0.3005,
       "qf_lo": 0.2465,
       "qf_hi": 0.3633,
-      "qf_market_q": 0.4605,
+      "qf_market_q_hybrid": 0.4605,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Netherlands",
@@ -134,13 +167,13 @@
       "r16_mean": 0.4741,
       "r16_lo": 0.4408,
       "r16_hi": 0.5112,
-      "r16_market_q": 0.5061,
+      "r16_market_q_hybrid": 0.5061,
       "qf_mean": 0.2806,
       "qf_lo": 0.2536,
       "qf_hi": 0.318,
-      "qf_market_q": 0.3377,
+      "qf_market_q_hybrid": 0.3377,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Germany",
@@ -149,13 +182,13 @@
       "r16_mean": 0.5436,
       "r16_lo": 0.4941,
       "r16_hi": 0.6033,
-      "r16_market_q": 0.6332,
+      "r16_market_q_hybrid": 0.6332,
       "qf_mean": 0.2781,
       "qf_lo": 0.2358,
       "qf_hi": 0.3323,
-      "qf_market_q": 0.3311,
+      "qf_market_q_hybrid": 0.3311,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Japan",
@@ -164,13 +197,13 @@
       "r16_mean": 0.4546,
       "r16_lo": 0.4253,
       "r16_hi": 0.4841,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.2626,
       "qf_lo": 0.2355,
       "qf_hi": 0.2926,
-      "qf_market_q": 0.1759,
+      "qf_market_q_hybrid": 0.1759,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Morocco",
@@ -179,13 +212,13 @@
       "r16_mean": 0.4703,
       "r16_lo": 0.4401,
       "r16_hi": 0.5102,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.2614,
       "qf_lo": 0.2351,
       "qf_hi": 0.2952,
-      "qf_market_q": 0.1919,
+      "qf_market_q_hybrid": 0.1919,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "United States",
@@ -194,13 +227,13 @@
       "r16_mean": 0.4928,
       "r16_lo": 0.4453,
       "r16_hi": 0.5484,
-      "r16_market_q": 0.5878,
+      "r16_market_q_hybrid": 0.5878,
       "qf_mean": 0.245,
       "qf_lo": 0.2036,
       "qf_hi": 0.2995,
-      "qf_market_q": 0.2862,
+      "qf_market_q_hybrid": 0.2862,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Canada",
@@ -209,13 +242,13 @@
       "r16_mean": 0.5492,
       "r16_lo": 0.4985,
       "r16_hi": 0.5949,
-      "r16_market_q": 0.4036,
+      "r16_market_q_hybrid": 0.4036,
       "qf_mean": 0.2421,
       "qf_lo": 0.21,
       "qf_hi": 0.279,
-      "qf_market_q": 0.1407,
+      "qf_market_q_hybrid": 0.1407,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Belgium",
@@ -224,13 +257,13 @@
       "r16_mean": 0.5037,
       "r16_lo": 0.4573,
       "r16_hi": 0.5683,
-      "r16_market_q": 0.6198,
+      "r16_market_q_hybrid": 0.6198,
       "qf_mean": 0.2345,
       "qf_lo": 0.1958,
       "qf_hi": 0.2897,
-      "qf_market_q": 0.3671,
+      "qf_market_q_hybrid": 0.3671,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Ecuador",
@@ -239,13 +272,13 @@
       "r16_mean": 0.484,
       "r16_lo": 0.4528,
       "r16_hi": 0.5229,
-      "r16_market_q": 0.4132,
+      "r16_market_q_hybrid": 0.4132,
       "qf_mean": 0.23,
       "qf_lo": 0.2071,
       "qf_hi": 0.2555,
-      "qf_market_q": 0.1535,
+      "qf_market_q_hybrid": 0.1535,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Switzerland",
@@ -254,13 +287,13 @@
       "r16_mean": 0.5194,
       "r16_lo": 0.4811,
       "r16_hi": 0.5526,
-      "r16_market_q": 0.5339,
+      "r16_market_q_hybrid": 0.5339,
       "qf_mean": 0.2263,
       "qf_lo": 0.1977,
       "qf_hi": 0.2596,
-      "qf_market_q": 0.2165,
+      "qf_market_q_hybrid": 0.2165,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Norway",
@@ -269,13 +302,13 @@
       "r16_mean": 0.4276,
       "r16_lo": 0.3529,
       "r16_hi": 0.4889,
-      "r16_market_q": 0.4904,
+      "r16_market_q_hybrid": 0.4904,
       "qf_mean": 0.2127,
       "qf_lo": 0.1581,
       "qf_hi": 0.2614,
-      "qf_market_q": 0.2558,
+      "qf_market_q_hybrid": 0.2558,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Australia",
@@ -284,13 +317,13 @@
       "r16_mean": 0.4373,
       "r16_lo": 0.4016,
       "r16_hi": 0.4725,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.2019,
       "qf_lo": 0.1716,
       "qf_hi": 0.2315,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Uruguay",
@@ -299,13 +332,13 @@
       "r16_mean": 0.3694,
       "r16_lo": 0.3326,
       "r16_hi": 0.4194,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.1985,
       "qf_lo": 0.1672,
       "qf_hi": 0.2381,
-      "qf_market_q": 0.1963,
+      "qf_market_q_hybrid": 0.1963,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "South Korea",
@@ -314,13 +347,13 @@
       "r16_mean": 0.4503,
       "r16_lo": 0.3998,
       "r16_hi": 0.5037,
-      "r16_market_q": 0.4233,
+      "r16_market_q_hybrid": 0.4233,
       "qf_mean": 0.1859,
       "qf_lo": 0.1551,
       "qf_hi": 0.2203,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Croatia",
@@ -329,13 +362,13 @@
       "r16_mean": 0.4394,
       "r16_lo": 0.3945,
       "r16_hi": 0.4754,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.1823,
       "qf_lo": 0.1556,
       "qf_hi": 0.2021,
-      "qf_market_q": 0.1593,
+      "qf_market_q_hybrid": 0.1593,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Iran",
@@ -344,13 +377,13 @@
       "r16_mean": 0.4004,
       "r16_lo": 0.3526,
       "r16_hi": 0.4524,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.1562,
       "qf_lo": 0.1244,
       "qf_hi": 0.1886,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Turkey",
@@ -359,13 +392,13 @@
       "r16_mean": 0.3672,
       "r16_lo": 0.2917,
       "r16_hi": 0.4279,
-      "r16_market_q": 0.4338,
+      "r16_market_q_hybrid": 0.4338,
       "qf_mean": 0.1539,
       "qf_lo": 0.1077,
       "qf_hi": 0.1914,
-      "qf_market_q": 0.1688,
+      "qf_market_q_hybrid": 0.1688,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Senegal",
@@ -374,13 +407,13 @@
       "r16_mean": 0.3141,
       "r16_lo": 0.273,
       "r16_hi": 0.3527,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.1357,
       "qf_lo": 0.1093,
       "qf_hi": 0.1638,
-      "qf_market_q": 0.1206,
+      "qf_market_q_hybrid": 0.1206,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Ivory Coast",
@@ -389,13 +422,13 @@
       "r16_mean": 0.2884,
       "r16_lo": 0.2544,
       "r16_hi": 0.3298,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.1029,
       "qf_lo": 0.0864,
       "qf_hi": 0.1264,
-      "qf_market_q": 0.1126,
+      "qf_market_q_hybrid": 0.1126,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Scotland",
@@ -404,13 +437,13 @@
       "r16_mean": 0.2391,
       "r16_lo": 0.1823,
       "r16_hi": 0.2934,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0938,
       "qf_lo": 0.0631,
       "qf_hi": 0.1234,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Austria",
@@ -419,13 +452,13 @@
       "r16_mean": 0.2101,
       "r16_lo": 0.1729,
       "r16_hi": 0.236,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0887,
       "qf_lo": 0.0648,
       "qf_hi": 0.1037,
-      "qf_market_q": 0.1299,
+      "qf_market_q_hybrid": 0.1299,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Paraguay",
@@ -434,13 +467,13 @@
       "r16_mean": 0.2542,
       "r16_lo": 0.2078,
       "r16_hi": 0.2916,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0887,
       "qf_lo": 0.0643,
       "qf_hi": 0.1121,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Algeria",
@@ -449,13 +482,13 @@
       "r16_mean": 0.1981,
       "r16_lo": 0.1725,
       "r16_hi": 0.2294,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0814,
       "qf_lo": 0.0674,
       "qf_hi": 0.098,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Panama",
@@ -464,13 +497,13 @@
       "r16_mean": 0.2382,
       "r16_lo": 0.2098,
       "r16_hi": 0.2753,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0763,
       "qf_lo": 0.0616,
       "qf_hi": 0.0928,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Egypt",
@@ -479,13 +512,13 @@
       "r16_mean": 0.2435,
       "r16_lo": 0.1983,
       "r16_hi": 0.2813,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0708,
       "qf_lo": 0.053,
       "qf_hi": 0.0881,
-      "qf_market_q": 0.0938,
+      "qf_market_q_hybrid": 0.0938,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Czechia",
@@ -494,13 +527,13 @@
       "r16_mean": 0.2267,
       "r16_lo": 0.1917,
       "r16_hi": 0.2671,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0673,
       "qf_lo": 0.0539,
       "qf_hi": 0.0811,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Sweden",
@@ -509,13 +542,13 @@
       "r16_mean": 0.1762,
       "r16_lo": 0.1412,
       "r16_hi": 0.2221,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0631,
       "qf_lo": 0.0449,
       "qf_hi": 0.0896,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "Uzbekistan",
@@ -524,13 +557,13 @@
       "r16_mean": 0.1609,
       "r16_lo": 0.1352,
       "r16_hi": 0.1831,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0444,
       "qf_lo": 0.0359,
       "qf_hi": 0.053,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 2
+      "qf_tier": 1
     },
     {
       "team": "New Zealand",
@@ -539,13 +572,13 @@
       "r16_mean": 0.1278,
       "r16_lo": 0.1075,
       "r16_hi": 0.1498,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0277,
       "qf_lo": 0.0213,
       "qf_hi": 0.0353,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Bosnia and Herzegovina",
@@ -554,13 +587,13 @@
       "r16_mean": 0.1145,
       "r16_lo": 0.0993,
       "r16_hi": 0.1297,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0247,
       "qf_lo": 0.0204,
       "qf_hi": 0.0312,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Jordan",
@@ -569,13 +602,13 @@
       "r16_mean": 0.0822,
       "r16_lo": 0.0685,
       "r16_hi": 0.1021,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0243,
       "qf_lo": 0.0181,
       "qf_hi": 0.0334,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "DR Congo",
@@ -584,13 +617,13 @@
       "r16_mean": 0.0939,
       "r16_lo": 0.0724,
       "r16_hi": 0.1233,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0213,
       "qf_lo": 0.0152,
       "qf_hi": 0.0315,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Iraq",
@@ -599,13 +632,13 @@
       "r16_mean": 0.069,
       "r16_lo": 0.0452,
       "r16_hi": 0.0868,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0178,
       "qf_lo": 0.0102,
       "qf_hi": 0.0246,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "South Africa",
@@ -614,13 +647,13 @@
       "r16_mean": 0.0744,
       "r16_lo": 0.0396,
       "r16_hi": 0.1036,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0147,
       "qf_lo": 0.0056,
       "qf_hi": 0.0231,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Saudi Arabia",
@@ -629,13 +662,13 @@
       "r16_mean": 0.0572,
       "r16_lo": 0.0466,
       "r16_hi": 0.0696,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0127,
       "qf_lo": 0.0092,
       "qf_hi": 0.0166,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Tunisia",
@@ -644,13 +677,13 @@
       "r16_mean": 0.0465,
       "r16_lo": 0.0383,
       "r16_hi": 0.0556,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0102,
       "qf_lo": 0.0068,
       "qf_hi": 0.0136,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Haiti",
@@ -659,13 +692,13 @@
       "r16_mean": 0.0454,
       "r16_lo": 0.0281,
       "r16_hi": 0.0675,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.01,
       "qf_lo": 0.005,
       "qf_hi": 0.0176,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Cape Verde",
@@ -674,13 +707,13 @@
       "r16_mean": 0.0367,
       "r16_lo": 0.0277,
       "r16_hi": 0.0495,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.007,
       "qf_lo": 0.0046,
       "qf_hi": 0.0102,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Qatar",
@@ -689,13 +722,13 @@
       "r16_mean": 0.0454,
       "r16_lo": 0.0303,
       "r16_hi": 0.0583,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0068,
       "qf_lo": 0.0041,
       "qf_hi": 0.0098,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Ghana",
@@ -704,13 +737,13 @@
       "r16_mean": 0.0232,
       "r16_lo": 0.0113,
       "r16_hi": 0.034,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0033,
       "qf_lo": 0.001,
       "qf_hi": 0.0055,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     },
     {
       "team": "Curacao",
@@ -719,13 +752,13 @@
       "r16_mean": 0.0186,
       "r16_lo": 0.0089,
       "r16_hi": 0.0249,
-      "r16_market_q": null,
+      "r16_market_q_hybrid": null,
       "qf_mean": 0.0024,
       "qf_lo": 0.0009,
       "qf_hi": 0.004,
-      "qf_market_q": null,
+      "qf_market_q_hybrid": null,
       "r16_tier": 1,
-      "qf_tier": 3
+      "qf_tier": 2
     }
   ]
 }

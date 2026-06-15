@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from wc2026 import fit, ratings, repro
+from wc2026.names import WC_TO_FIFA_ALIAS
 
 PROJECT = Path(__file__).resolve().parents[1]
 SEED_ROOT = 20260615
@@ -29,10 +30,6 @@ CUTOFF = pd.Timestamp("2026-06-15")
 H_GRID = [370.0, 500.0, 730.0, 1096.0, 1460.0, 1825.0]  # design_H002 grid (days)
 INNER = (pd.Timestamp("2014-01-01"), pd.Timestamp("2021-01-01"))
 OUTER = (pd.Timestamp("2021-01-01"), CUTOFF)
-# Name aliases: WC-team name -> match-stream name.
-ALIAS = {"South Korea": "Korea Republic", "United States": "USA", "Iran": "IR Iran",
-         "Ivory Coast": "Côte d'Ivoire", "Cape Verde": "Cabo Verde",
-         "Czechia": "Czech Republic", "Curacao": "Curaçao"}
 
 
 def _sha(obj) -> str:
@@ -148,18 +145,19 @@ def main() -> int:
     b0c, b1c, rhoc = fit.fit(series, CUTOFF, h_star, dc_star)
 
     # recomputed cutoff Elo for the 48 WC teams (scale-consistent with the fit)
-    groups = json.loads((PROJECT / "data" / "external" / "groups_2026.json").read_text())["groups"]
+    groups = json.loads(
+        (PROJECT / "data" / "external" / "groups_2026.json").read_text(encoding="utf-8"))["groups"]
     wc_teams = [t for g in groups.values() for t in g]
     elo_out, unmatched = {}, []
     for t in wc_teams:
-        key = t if t in final_elo else ALIAS.get(t)
+        key = t if t in final_elo else WC_TO_FIFA_ALIAS.get(t)
         if key in final_elo:
             elo_out[t] = round(final_elo[key], 2)
         else:
             unmatched.append(t)
 
-    prov = json.loads(
-        (PROJECT / "data" / "raw" / "international_results.provenance.json").read_text())
+    prov = json.loads((PROJECT / "data" / "raw" / "international_results.provenance.json")
+                      .read_text(encoding="utf-8"))
     model = {
         "b0": b0c, "b1": b1c, "rho": rhoc, "half_life_days": h_star, "dixon_coles": dc_star,
         "inner_grid": grid, "inner_log_loss_spread": inner_spread,

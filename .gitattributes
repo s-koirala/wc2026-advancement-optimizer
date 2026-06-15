@@ -38,3 +38,13 @@
 *.xlsx binary
 *.docx binary
 *.pptx binary
+
+# =====================================================================
+# Tracked report artifacts: byte-stable across platforms.
+# These JSON/CSV reports carry SHA-256 checksums in ReproLogs / sibling reports,
+# so they must NOT be CRLF-translated on Windows checkout (that would change their
+# bytes and break the recorded SHAs). `-text` disables all line-ending conversion;
+# it must follow the generic `*.json`/`*.csv` rules above to win (last match wins).
+# =====================================================================
+reports/**/*.json -text
+reports/**/*.csv -text
