@@ -36,6 +36,7 @@ viz = [
     "matplotlib",
     "seaborn",
     "great_tables",     # publication tables (R2-C)
+    "openpyxl",         # xlsx workbook delivery (P8)
 ]
 
 [build-system]

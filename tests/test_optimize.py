@@ -1,0 +1,71 @@
+"""Tests for P5 optimization and P6 uncertainty."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from wc2026 import optimize, uncertainty
+
+
+def _toy_reach() -> np.ndarray:
+    """6 teams, 10 sims, hand-built so the optimum is known.
+
+    Teams 0,1 always reach R16; teams 2,3 always reach QF; everyone else never.
+    The unique max-joint combo is R16{0,1} + QF{2,3} with p=1.
+    """
+    n_sims, n_teams = 10, 6
+    reach = np.zeros((n_sims, n_teams, 2), dtype=bool)
+    reach[:, 0, 0] = True
+    reach[:, 1, 0] = True
+    reach[:, 2, 1] = True
+    reach[:, 3, 1] = True
+    # QF implies R16
+    reach[:, 2, 0] = True
+    reach[:, 3, 0] = True
+    return reach
+
+
+def test_joint_prob_matches_manual():
+    reach = _toy_reach()
+    assert optimize.joint_prob(reach, (0, 1), (2, 3)) == 1.0
+    assert optimize.joint_prob(reach, (0, 4), (2, 3)) == 0.0  # team 4 never reaches
+
+
+def test_optimize_finds_known_optimum():
+    reach = _toy_reach()
+    top = optimize.optimize(reach, top_k=5)
+    assert top, "no combinations returned"
+    best = top[0]
+    assert set(best.r16) == {0, 1}
+    assert set(best.qf) == {2, 3}
+    assert best.p == pytest.approx(1.0)
+
+
+def test_optimize_descending_and_distinct():
+    rng = np.random.default_rng(0)
+    reach = rng.random((2000, 12, 2)) < 0.4
+    reach[:, :, 1] &= reach[:, :, 0]  # QF implies R16
+    top = optimize.optimize(reach, top_k=30)
+    ps = [c.p for c in top]
+    assert ps == sorted(ps, reverse=True)
+    for c in top:
+        assert len({*c.r16, *c.qf}) == 4  # four distinct teams
+
+
+def test_mc_se_and_ci():
+    assert uncertainty.mc_se(0.5, 10_000) == pytest.approx(0.005)
+    lo, hi = uncertainty.normal_ci(0.0, 1000)
+    assert lo == 0.0 and hi >= 0.0
+    lo, hi = uncertainty.normal_ci(1.0, 1000)
+    assert hi == 1.0 and lo <= 1.0
+
+
+def test_maxstat_argmax_probs_sum_to_one():
+    rng = np.random.default_rng(1)
+    reach = rng.random((3000, 12, 2)) < 0.4
+    reach[:, :, 1] &= reach[:, :, 0]
+    top = optimize.optimize(reach, top_k=10)
+    dist = uncertainty.maxstat_distinguishability(reach, top, rng, n_draws=5000)
+    assert dist.p_argmax.sum() == pytest.approx(1.0, abs=1e-9)
+    assert 0 in dist.indistinguishable  # the empirical leader is always a member
